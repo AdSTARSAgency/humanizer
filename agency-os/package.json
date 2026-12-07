@@ -2,7 +2,7 @@
   "name": "adstars-agency-os",
   "version": "1.0.0",
   "private": true,
-  "description": "40 AI agents running AdStars Agency, built on Claude Code.",
+  "description": "48 AI agents running AdStars Agency, built on Claude Code.",
   "type": "module",
   "scripts": {
     "status": "node scripts/company-status.mjs --morning",

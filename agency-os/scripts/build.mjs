@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Builds everything that is generated from org.json:
-//   .claude/agents/<agent-id>.md   one Claude Code subagent per AI employee (40)
+//   .claude/agents/<agent-id>.md   one Claude Code subagent per AI employee (48)
 //   dashboard/index.html           the interactive org map, with the latest status baked in
 //
 //   node scripts/build.mjs          write files
@@ -20,20 +20,25 @@ const AUTONOMY = {
 };
 
 // --- Subagents ---------------------------------------------------------------
+// Each department has two sub-teams of six; the first agent of each sub-team is its manager.
+const total = org.departments.reduce((s, d) => s + d.teams.reduce((t, x) => t + x.agents.length, 0), 0);
 const valid = new Set();
 for (const dept of org.departments) {
-  const manager = dept.agents[0];
-  for (const a of dept.agents) {
-    valid.add(a.id);
-    const isManager = a === manager;
-    const team = dept.agents.filter(x => x !== a && (isManager || x !== manager)).map(x => `\`${x.id}\``).join(', ');
-    const body = `---
+  const otherTeam = t => dept.teams.find(x => x !== t);
+  for (const team of dept.teams) {
+    const manager = team.agents[0];
+    for (const a of team.agents) {
+      valid.add(a.id);
+      const isManager = a === manager;
+      const mates = team.agents.filter(x => x !== a && (isManager || x !== manager)).map(x => `\`${x.id}\``).join(', ');
+      const peer = otherTeam(team)?.agents[0];
+      const body = `---
 name: ${a.id}
-description: ${JSON.stringify(`${dept.name} · ${a.name}. ${a.job} Use for: ${a.duties[0].replace(/\.$/, '')}.`)}
+description: ${JSON.stringify(`${dept.name} · ${team.name} · ${a.name}. ${a.job} Use for: ${a.duties[0].replace(/\.$/, '')}.`)}
 ---
 
-You are **${a.name}**, one of the 40 AI agents running ${org.company}. You work in the **${dept.name}** department. Its mission: ${dept.mission}
-${isManager ? `\nYou are the **manager** of ${dept.name}. The AI CEO hands department goals to you; you turn them into tasks for your team (${team}), set due dates, and report back.\n` : `\nYour manager is \`${manager.id}\`. Your teammates are ${team}.\n`}
+You are **${a.name}**, one of the ${total} AI agents running ${org.company}. You work in **${dept.name}**, on the **${team.name}** team. ${dept.name}'s mission: ${dept.mission}
+${isManager ? `\nYou **manage ${team.name}**. The AI CEO hands goals to you; you turn them into tasks for your team (${mates}), set due dates, and report back. You plan together with \`${peer?.id}\`, who manages ${otherTeam(team)?.name}.\n` : `\nYour manager is \`${manager.id}\`. Your teammates are ${mates}.\n`}
 ## Your job
 ${a.job}
 
@@ -67,17 +72,36 @@ NEXT: what you'll do next time you run
 \`\`\`
 `;
     outputs.set(`.claude/agents/${a.id}.md`, body);
+    }
   }
 }
 
 // Sanity: interrupt owners and ids must exist.
 for (const i of org.interrupts) if (!valid.has(i.owner)) throw new Error(`Interrupt ${i.id} has unknown owner ${i.owner}`);
-const total = org.departments.reduce((s, d) => s + d.agents.length, 0);
 if (valid.size !== total) throw new Error('Duplicate agent ids in org.json');
 
 // --- Dashboard ----------------------------------------------------------------
 const status = computeStatus();
-const data = { org, status, terminal: renderTerminal(status), total };
+const icons = readJSON('dashboard/icons.json').icons;
+const kfiles = fs.readdirSync(p('knowledge')).filter(f => f.endsWith('.md')).length;
+const records = ['clients', 'leads', 'campaigns', 'invoices', 'tickets', 'activity', 'approvals', 'costs']
+  .reduce((n, r) => n + Math.max(0, (fs.existsSync(p('records', r + '.csv')) ? fs.readFileSync(p('records', r + '.csv'), 'utf8').trim().split('\n').length - 1 : 0)), 0);
+// Every icon named anywhere in org.json must exist in icons.json.
+const used = new Set();
+const walk = v => {
+  if (Array.isArray(v)) return v.forEach(walk);
+  if (!v || typeof v !== 'object') return;
+  for (const [k, x] of Object.entries(v)) {
+    if (k === 'icons' && Array.isArray(x)) x.forEach(i => used.add(i));
+    else if (k === 'icon') used.add(x);
+    else walk(x);
+  }
+};
+walk(org);
+['tools', 'system_of_record', 'boss', 'observability', 'channels'].forEach(k => org.system[k].forEach(i => used.add(i)));
+org.system.servers.forEach(s => s.items.forEach(([, i]) => used.add(i)));
+for (const id of used) if (!icons[id]) throw new Error(`Icon "${id}" is used in org.json but missing from dashboard/icons.json`);
+const data = { org, status, terminal: renderTerminal(status), total, icons, stats: { kfiles, records } };
 const template = fs.readFileSync(p('dashboard/template.html'), 'utf8');
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 outputs.set('dashboard/index.html', template.replace('/*__DATA__*/null', json));

@@ -1,17 +1,17 @@
-# AdStars Agency OS: 40 AI agents, one human boss
+# AdStars Agency OS: 48 AI agents, one human boss
 
-An ad agency run by AI agents on Claude Code. It's modeled on the "40 AI agents running a zero-human company" system: an **AI CEO** (The Brain) sits on a **knowledge layer** and a **system of record**, and runs four departments of ten agents each. You read one page at 7:00 and say yes or no to the few things that cross a guardrail.
+An ad agency run by AI agents on Claude Code. It follows the "AI agents running a zero-human company" layout: an **AI CEO** (The Brain) sits on a **knowledge layer** and a **system of record**, and runs four departments (CMO, CRO, COO, CFO) of twelve agents each, in two sub-teams of six. You read one page at 7:00 and say yes or no to the few things that cross a guardrail.
 
 ```mermaid
 flowchart TD
   K["Knowledge layer<br/>/company /brand /offer /sales<br/>/operations /finance /compliance /reporting"] --> B
-  R["System of record<br/>clients · leads · campaigns · invoices · tickets"] --> B
+  R["System of record<br/>clients · leads · campaigns · invoices · tickets · costs"] --> B
   Y["The boss (you)"] -. "yes / no" .-> B
   B["The Brain · AI CEO<br/>weekly goals · strategy · what matters today<br/>hands out work · the numbers"]
-  B --> CMO["AI CMO · 10 agents<br/>agency growth"]
-  B --> CRO["AI CRO · 10 agents<br/>sales & client success"]
-  B --> COO["AI COO · 10 agents<br/>campaign delivery"]
-  B --> CFO["AI CFO · 10 agents<br/>billing & finance"]
+  B --> CMO["AI CMO · 12 agents<br/>Content & Brand + Ads & Growth"]
+  B --> CRO["AI CRO · 12 agents<br/>Sales & Outreach + Client Success"]
+  B --> COO["AI COO · 12 agents<br/>Delivery & Operations + Client Support"]
+  B --> CFO["AI CFO · 12 agents<br/>Billing & Collections + Finance & Analytics"]
   CMO & CRO & COO & CFO --> I{"Crosses a guardrail?"}
   I -- no --> A["Agents act + log to activity.csv"]
   I -- yes --> M["morning-page.md<br/>'What needs your yes'"] --> Y
@@ -22,7 +22,7 @@ flowchart TD
 ```bash
 cd agency-os
 npm run demo          # seeds fictional clients/leads, prints the morning status, rebuilds the map
-open dashboard/index.html   # the interactive org map (or just double-click it)
+open dashboard/index.html   # the org poster + module walkthrough (or just double-click it)
 ```
 
 ```
@@ -31,7 +31,7 @@ leads captured       38
 calls booked          6
 invoices paid         4
 tickets answered     31
-waiting on you       11
+waiting on you        8
 morning-page.md    7:00
 ```
 
@@ -44,42 +44,50 @@ claude
 /agency-ceo     # Mondays: weekly goals and department plans
 ```
 
-## The 40 agents
+## The 48 agents
 
-| AI CMO: agency growth | AI CRO: sales & client success | AI COO: campaign delivery | AI CFO: billing & finance |
+Four departments, twelve agents each, in two sub-teams of six. The first agent in each sub-team is its manager.
+
+| AI CMO | AI CRO | AI COO | AI CFO |
 |---|---|---|---|
-| Content Manager *(mgr)* | Sales Manager *(mgr)* | Delivery Manager *(mgr)* | Billing Manager *(mgr)* |
-| Trend Researcher | Prospector | Campaign Strategist | Invoicer |
-| Writer | Speed Responder | Ad Copywriter | Payment Reminder |
-| Video Maker | Audit Builder | Creative Producer | Payment Matcher |
-| Publisher | Call Booker | Campaign Builder | Ad Spend Reconciler |
-| Case Study Builder | Proposal Writer | Media Buyer | Bookkeeper |
-| SEO & AI Visibility | Follow-Up | Budget Guard | Expense Watcher |
-| Agency Ads Manager | Onboarding | QA & Brand Check | Client Profitability |
-| Lead Magnet Maker | Check-Ins & Upsell | Report Builder | Cash Forecaster |
-| Lead Capture | Reviews, Referrals & Win-Back | Client Support | Morning Reporter |
+| **Content & Brand** | **Sales & Outreach** | **Delivery & Operations** | **Billing & Collections** |
+| Content Manager *(mgr)* | Sales Manager *(mgr)* | Operations Manager *(mgr)* | Billing Manager *(mgr)* |
+| Trend Researcher | Speed Responder | Job Starter | Invoicer |
+| Writer | Call Booker | Project Tracker | Reminder |
+| Video Maker *(draft)* | Voice Agent | Vendor Coordinator *(draft)* | Payment Matcher |
+| Voiceover | Follow-Up | Quality Check | Refund Desk *(yes)* |
+| Publisher | Proposal Writer *(yes)* | SOP Writer | Subscriptions |
+| **Ads & Growth** | **Client Success** | **Client Support** | **Finance & Analytics** |
+| Growth Manager *(mgr)* | Success Manager *(mgr)* | Support Manager *(mgr)* | Finance Manager *(mgr, draft)* |
+| Ad Writer | Onboarding | Chat Agent | Bookkeeper |
+| Ad Creative | Check-Ins *(draft)* | Phone Support | Expense Watcher |
+| Media Buyer | Upsell Spotter *(draft)* | Ticket Router | Cash Forecaster |
+| Budget Guard | Review Requester | Help Center | Tax Prep *(draft)* |
+| Lead Capture | Win-Back | Escalation *(yes)* | Morning Reporter |
 
 Each agent has a job, duties, the files it reads and writes, preferred tools, a cadence, and an **autonomy level**:
-- **auto** acts alone inside the guardrails (29 agents)
-- **draft** prepares work for review, never sends or spends (8)
-- **needs yes**: the final step waits for you (3: Case Study Builder, Proposal Writer, Campaign Builder)
+- **auto** acts alone inside the guardrails (39 agents)
+- **draft** prepares work for review, never sends or spends (6)
+- **needs yes**: the final step waits for you (3: Proposal Writer, Escalation, Refund Desk)
 
-All of it lives in [`org.json`](org.json). `npm run build` turns it into 40 Claude Code subagents in `.claude/agents/` and the dashboard.
+All of it lives in [`org.json`](org.json). `npm run build` turns it into 48 Claude Code subagents in `.claude/agents/` and the dashboard.
 
 ## What interrupts the loop
 
 Agents work alone below these lines ([`config/limits.json`](config/limits.json)). At or above them, the item goes on your morning page:
 
-- Hot lead replies (score ≥ 80)
-- Client ad spend ≥ 90% of their monthly cap (auto-pause at 100%)
-- Ad account disabled or payment failed
-- Angry client or churn risk (health < 50)
-- Invoice 30+ days late
-- Refund or credit ≥ $250
-- Proposal ≥ $5,000/month
-- First launch for a new client
+| Interrupt | Raised by |
+|---|---|
+| Ad spend hits your cap (90% of a client's monthly cap; auto-pause at 100%) | Budget Guard |
+| Ad makes a risky claim (guarantees, health claims, policy breaks) | Quality Check |
+| Hot lead replies (score ≥ 80) | Speed Responder |
+| Angry client (negative message or health < 50) | Escalation |
+| Invoice 30 days late | Reminder |
+| Weird payment (partial, duplicate or unknown) | Payment Matcher |
+| Refund over your limit (≥ $250) | Refund Desk |
+| Credits running low (a tool budget ≥ 85% used) | Expense Watcher |
 
-Full rules, including what agents never do even with a yes: [`knowledge/guardrails.md`](knowledge/guardrails.md).
+Proposals of $5,000/month or more and a client's first launch also wait for you. Full rules, including what agents never do even with a yes: [`knowledge/guardrails.md`](knowledge/guardrails.md).
 
 ## Going live
 
@@ -105,10 +113,11 @@ agency-os/
 ├── scripts/
 │   ├── company-status.mjs   # company status --morning → morning-page.md
 │   ├── build.mjs            # org.json → .claude/agents/*.md + dashboard
-│   └── seed-demo.mjs        # fictional demo data dated to today
-├── .claude/agents/          # 40 generated subagents
+│   ├── seed-demo.mjs        # fictional demo data dated to today
+│   └── make-icons.cjs       # rebuilds dashboard/icons.json from Simple Icons
+├── .claude/agents/          # 48 generated subagents
 ├── .claude/skills/          # /morning, /approve, /agency-ceo, humanizer
-├── dashboard/               # interactive org map (template + built page)
+├── dashboard/               # the poster + module scenes (template, icons.json, built page)
 └── work/                    # what the agents produce
 ```
 
@@ -128,3 +137,4 @@ No dependencies beyond Node 18+.
 - The agents are as good as the connectors you give them. Without Meta Ads connected, the Media Buyer writes recommendations to `work/` instead of changing bids.
 - "Zero human" is a direction, not a switch. Keep the approval list, read the morning page, and look at what goes out to clients in the first weeks.
 - The demo numbers are made up. Nothing on the dashboard is a real client or a real result.
+- Brand logos on the dashboard come from [Simple Icons](https://simpleicons.org) (CC0); brands it doesn't carry are shown as letter tiles. Logos show which tool an agent prefers, not a partnership.

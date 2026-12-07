@@ -1,0 +1,5 @@
+tool,unit,budget,used,days_left,fallback
+Higgsfield,credits,6000,5520,24,move static ads to Canva until the 1st
+ElevenLabs,characters,500000,310000,24,use text-only reels
+Claude,usage budget,1200,640,24,pause outbound research
+Twilio,budget,400,188,24,switch callbacks to email

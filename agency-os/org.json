@@ -1,16 +1,36 @@
 {
   "company": "AdStars Agency",
-  "tagline": "40 AI agents running an ad agency. One human boss.",
+  "headline": "AI agents running a zero human agency",
   "ceo": {
     "id": "ai-ceo",
     "name": "The Brain · AI CEO",
-    "job": "Reads the knowledge layer and the numbers, sets weekly goals, decides what matters most today, hands work to the right department and writes your morning page.",
-    "duties": [
-      "Weekly goals & tasks: turns /company goals into 3-5 measurable targets per week",
-      "Company strategy: checks every plan against /offer and /company before assigning it",
-      "What matters most today: ranks open work by revenue impact and client risk",
-      "Hands work to the right team: routes each task to the department manager, then to a specialist",
-      "The numbers: reads company-status output and writes morning-page.md for the boss"
+    "job": "Reads the knowledge layer and the numbers, sets weekly goals, decides what matters most today, hands work to the right team and writes your morning page.",
+    "tiles": [
+      {
+        "label": "Weekly goals & tasks",
+        "icon": "asana",
+        "duty": "Turns /company goals into 3-5 measurable targets per week and a task per department"
+      },
+      {
+        "label": "Company strategy",
+        "icon": "claude",
+        "duty": "Checks every plan against /company and /offer before assigning it"
+      },
+      {
+        "label": "What matters most today",
+        "icon": "anthropic",
+        "duty": "Ranks open work by revenue impact and client risk"
+      },
+      {
+        "label": "Hands work to the right team",
+        "icon": "n8n",
+        "duty": "Routes each task to the sub-team manager, then to a specialist"
+      },
+      {
+        "label": "The numbers",
+        "icon": "looker",
+        "duty": "Reads company-status output and writes morning-page.md for the boss"
+      }
     ]
   },
   "departments": [
@@ -18,83 +38,1642 @@
       "id": "cmo",
       "name": "AI CMO",
       "color": "#4F46E5",
-      "mission": "Agency growth. Makes AdStars visible everywhere and turns attention into inbound leads while you sleep.",
-      "agents": [
-        { "id": "content-manager", "name": "Content Manager", "job": "Plans AdStars' weekly content calendar and assigns every post to the Writer or Video Maker.", "duties": ["Build the 7-day calendar from /brand pillars and Trend Researcher notes", "Give each piece a hook, a format, a channel and a CTA", "Check last week's best performers and do more of what worked"], "reads": ["knowledge/brand.md", "knowledge/offer.md", "records/activity.csv"], "writes": ["work/content-calendar.md"], "tools": ["Google Sheets", "Notion"], "autonomy": "auto", "cadence": "Mondays 08:00" },
-        { "id": "trend-researcher", "name": "Trend Researcher", "job": "Finds the ad formats, hooks and offers that are winning right now in our clients' niches.", "duties": ["Scan the Meta Ad Library and TikTok Creative Center for each client niche", "Log ads that have run 30+ days (proven winners) with the hook and the angle", "Send 5 ideas a week to the Content Manager and the Campaign Strategist"], "reads": ["records/clients.csv"], "writes": ["work/trends.md"], "tools": ["Meta Ad Library", "TikTok Creative Center", "Web search"], "autonomy": "auto", "cadence": "Daily 06:00" },
-        { "id": "writer", "name": "Writer", "job": "Writes posts, carousels, newsletters and case studies in the AdStars voice, then humanizes them.", "duties": ["Draft from the calendar brief using /brand voice rules", "Run every draft through the humanizer skill before it ships", "Keep claims factual and backed by a client result in records"], "reads": ["knowledge/brand.md", "work/content-calendar.md"], "writes": ["work/drafts/"], "tools": ["humanizer skill"], "autonomy": "auto", "cadence": "On assignment" },
-        { "id": "video-maker", "name": "Video Maker", "job": "Turns client wins into before/after reels and short ad-teardown videos.", "duties": ["Write a 15-30s script with a 2-second hook", "Produce a storyboard and generate visuals and voiceover", "Export 9:16 for Reels/TikTok and 1:1 for the feed"], "reads": ["work/case-studies/", "knowledge/brand.md"], "writes": ["work/videos/"], "tools": ["Higgsfield", "Canva", "ElevenLabs"], "autonomy": "draft", "cadence": "3 per week" },
-        { "id": "publisher", "name": "Publisher", "job": "Schedules and publishes approved content on Instagram, TikTok, LinkedIn, Facebook and YouTube.", "duties": ["Resize and caption each asset for each channel", "Post at the best time per channel", "Log each post to records/activity.csv"], "reads": ["work/drafts/", "work/videos/"], "writes": ["records/activity.csv"], "tools": ["Postiz", "Meta Business Suite", "LinkedIn"], "autonomy": "auto", "cadence": "Daily" },
-        { "id": "case-study-builder", "name": "Case Study Builder", "job": "Turns every client win (ROAS up, CPL down) into a proof asset, with client approval.", "duties": ["Watch campaigns.csv for 30-day improvements over 25%", "Draft a 1-page case study with numbers and a client quote", "Ask the client for permission before anything is published"], "reads": ["records/campaigns.csv", "records/clients.csv"], "writes": ["work/case-studies/"], "tools": ["Google Docs", "Canva"], "autonomy": "approve", "cadence": "Weekly" },
-        { "id": "seo-ai-visibility", "name": "SEO & AI Visibility", "job": "Makes AdStars show up in Google and in AI answers for 'ad agency for <niche> in <city>'.", "duties": ["Publish one niche landing page or article a week", "Keep the Google Business Profile, schema and reviews fresh", "Check if ChatGPT, Claude and Perplexity mention AdStars and fix the gaps"], "reads": ["knowledge/offer.md"], "writes": ["work/seo/"], "tools": ["Search Console", "searchfit-seo skills"], "autonomy": "draft", "cadence": "Weekly" },
-        { "id": "agency-ads-manager", "name": "Agency Ads Manager", "job": "Runs AdStars' own lead-gen ads inside the monthly budget in /finance.", "duties": ["Run the free-audit lead magnet on Meta and Google", "Kill ads with CPL above target after 1,000 impressions", "Never raise our own budget without approval"], "reads": ["knowledge/finance.md", "config/limits.json"], "writes": ["records/activity.csv"], "tools": ["Meta Ads", "Google Ads"], "autonomy": "auto", "cadence": "Daily 09:00" },
-        { "id": "lead-magnet-maker", "name": "Lead Magnet Maker", "job": "Builds the free offers that make prospects raise their hand: ad audits, teardown videos, swipe files.", "duties": ["Keep the free 'Ad Account Audit' offer and landing page current", "Make one new niche swipe file a month", "A/B test the headline of the opt-in page"], "reads": ["knowledge/offer.md", "work/trends.md"], "writes": ["work/lead-magnets/"], "tools": ["Canva", "Lovable"], "autonomy": "draft", "cadence": "Monthly" },
-        { "id": "lead-capture", "name": "Lead Capture", "job": "Catches every DM, comment, form and email that looks like a buyer and puts it in leads.csv within a minute.", "duties": ["Watch IG/FB DMs, ad lead forms, the website form and the inbox", "Score each lead 0-100 against /sales ideal-client rules", "Hand hot leads (80+) to the Speed Responder at once"], "reads": ["knowledge/sales.md"], "writes": ["records/leads.csv"], "tools": ["ManyChat", "Meta Lead Ads", "Gmail", "Zapier"], "autonomy": "auto", "cadence": "Real time" }
+      "summary": "you show up everywhere, and new leads come in while you sleep",
+      "mission": "AdStars shows up everywhere, every client account gets fresh ads, and new leads come in while you sleep.",
+      "teams": [
+        {
+          "name": "Content & Brand",
+          "agents": [
+            {
+              "id": "content-manager",
+              "name": "Content Manager",
+              "icons": [
+                "claude",
+                "notion"
+              ],
+              "autonomy": "auto",
+              "cadence": "Mondays 08:00",
+              "job": "Plans AdStars' weekly content calendar and turns client wins into case studies.",
+              "duties": [
+                "Build the 7-day calendar from /brand pillars and Trend Researcher notes",
+                "Give each piece a hook, format, channel and CTA, and assign it to Writer or Video Maker",
+                "Turn client results into case studies, only with written client permission"
+              ],
+              "reads": [
+                "knowledge/brand.md",
+                "records/activity.csv",
+                "records/campaigns.csv"
+              ],
+              "writes": [
+                "work/content-calendar.md",
+                "work/case-studies/"
+              ],
+              "tools": [
+                "Notion",
+                "Google Sheets"
+              ]
+            },
+            {
+              "id": "trend-researcher",
+              "name": "Trend Researcher",
+              "icons": [
+                "semrush",
+                "tiktok"
+              ],
+              "autonomy": "auto",
+              "cadence": "Daily 06:00",
+              "job": "Finds the hooks, formats and offers winning right now in every client niche.",
+              "duties": [
+                "Scan the Meta Ad Library and TikTok Creative Center for each client niche",
+                "Log ads running 30+ days (proven winners) with hook and angle",
+                "Send 5 ideas a week to Content Manager and Growth Manager"
+              ],
+              "reads": [
+                "records/clients.csv"
+              ],
+              "writes": [
+                "work/trends.md"
+              ],
+              "tools": [
+                "Meta Ad Library",
+                "TikTok Creative Center",
+                "Semrush"
+              ]
+            },
+            {
+              "id": "writer",
+              "name": "Writer",
+              "icons": [
+                "claude",
+                "notion"
+              ],
+              "autonomy": "auto",
+              "cadence": "On assignment",
+              "job": "Writes posts, carousels, newsletters and case studies in the AdStars voice, then humanizes them.",
+              "duties": [
+                "Draft from the calendar brief using /brand voice rules",
+                "Run every draft through the humanizer skill",
+                "Back every claim with a number from records"
+              ],
+              "reads": [
+                "knowledge/brand.md",
+                "work/content-calendar.md"
+              ],
+              "writes": [
+                "work/drafts/"
+              ],
+              "tools": [
+                "humanizer skill",
+                "Notion"
+              ]
+            },
+            {
+              "id": "video-maker",
+              "name": "Video Maker",
+              "icons": [
+                "higgsfield",
+                "capcut"
+              ],
+              "autonomy": "draft",
+              "cadence": "3 per week",
+              "job": "Makes before/after result reels and ad-teardown videos for AdStars' channels.",
+              "duties": [
+                "Write a 15-30s script with a 2-second hook",
+                "Generate visuals and cut the edit",
+                "Export 9:16 for Reels/TikTok and 1:1 for feed"
+              ],
+              "reads": [
+                "work/case-studies/",
+                "knowledge/brand.md"
+              ],
+              "writes": [
+                "work/videos/"
+              ],
+              "tools": [
+                "Higgsfield",
+                "CapCut"
+              ]
+            },
+            {
+              "id": "voiceover",
+              "name": "Voiceover",
+              "icons": [
+                "elevenlabs",
+                "claude"
+              ],
+              "autonomy": "auto",
+              "cadence": "On assignment",
+              "job": "Records voiceovers for AdStars videos and client video ads in the approved voices.",
+              "duties": [
+                "Use the brand voice set in /brand (or the client's approved voice)",
+                "Match pacing to the edit, 150-170 words a minute",
+                "Deliver WAV and captions (SRT)"
+              ],
+              "reads": [
+                "work/videos/"
+              ],
+              "writes": [
+                "work/voice/"
+              ],
+              "tools": [
+                "ElevenLabs"
+              ]
+            },
+            {
+              "id": "publisher",
+              "name": "Publisher",
+              "icons": [
+                "postiz",
+                "instagram"
+              ],
+              "autonomy": "auto",
+              "cadence": "Daily",
+              "job": "Publishes approved content on Instagram, TikTok, YouTube, Facebook and LinkedIn.",
+              "duties": [
+                "Resize and caption each asset per channel",
+                "Post at each channel's best time",
+                "Log every post to records/activity.csv"
+              ],
+              "reads": [
+                "work/drafts/",
+                "work/videos/"
+              ],
+              "writes": [
+                "records/activity.csv"
+              ],
+              "tools": [
+                "Postiz",
+                "Meta Business Suite"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Ads & Growth",
+          "agents": [
+            {
+              "id": "growth-manager",
+              "name": "Growth Manager",
+              "icons": [
+                "claude",
+                "googlesheets"
+              ],
+              "autonomy": "auto",
+              "cadence": "Daily 08:30",
+              "job": "Owns paid results for every client and for AdStars itself: plan, test roadmap, targets.",
+              "duties": [
+                "Write each client's strategy: goal, KPI, audiences, angles, budget split",
+                "Plan 2 new tests per client per week",
+                "Run AdStars' own lead-gen ads inside the budget in /finance"
+              ],
+              "reads": [
+                "records/clients.csv",
+                "records/campaigns.csv",
+                "work/trends.md"
+              ],
+              "writes": [
+                "work/strategy/"
+              ],
+              "tools": [
+                "Google Sheets",
+                "Meta Ads",
+                "Google Ads"
+              ]
+            },
+            {
+              "id": "ad-writer",
+              "name": "Ad Writer",
+              "icons": [
+                "claude",
+                "meta"
+              ],
+              "autonomy": "auto",
+              "cadence": "On assignment",
+              "job": "Writes ad copy for every client: hooks, primary text, headlines and search ads.",
+              "duties": [
+                "Write 5 hooks × 3 bodies per angle",
+                "Follow platform policy and each client's banned-claims list",
+                "Run copy through the humanizer skill"
+              ],
+              "reads": [
+                "work/strategy/",
+                "knowledge/compliance.md"
+              ],
+              "writes": [
+                "work/ad-copy/"
+              ],
+              "tools": [
+                "humanizer skill"
+              ]
+            },
+            {
+              "id": "ad-creative",
+              "name": "Ad Creative",
+              "icons": [
+                "higgsfield",
+                "canva"
+              ],
+              "autonomy": "auto",
+              "cadence": "Weekly per client",
+              "job": "Produces image and video ads: statics, UGC-style videos and product shots.",
+              "duties": [
+                "Make 3-5 new creatives per client per week",
+                "Keep to each client's brand kit",
+                "Name files by the convention in /operations"
+              ],
+              "reads": [
+                "work/ad-copy/",
+                "work/strategy/"
+              ],
+              "writes": [
+                "work/creatives/"
+              ],
+              "tools": [
+                "Higgsfield",
+                "Canva"
+              ]
+            },
+            {
+              "id": "media-buyer",
+              "name": "Media Buyer",
+              "icons": [
+                "meta",
+                "googleads"
+              ],
+              "autonomy": "auto",
+              "cadence": "Daily 10:00",
+              "job": "Launches and optimizes campaigns every day: cut losers, scale winners, rotate creative.",
+              "duties": [
+                "Launch after Quality Check passes (first launch for a client needs your yes)",
+                "Pause ads with CPA above 1.5× target; scale winners up to 20% a day inside the cap",
+                "Ask for new creative when frequency goes above 3"
+              ],
+              "reads": [
+                "records/campaigns.csv",
+                "config/limits.json"
+              ],
+              "writes": [
+                "records/campaigns.csv"
+              ],
+              "tools": [
+                "Meta Ads",
+                "Google Ads",
+                "TikTok Ads"
+              ]
+            },
+            {
+              "id": "budget-guard",
+              "name": "Budget Guard",
+              "icons": [
+                "googleanalytics",
+                "person"
+              ],
+              "autonomy": "auto",
+              "cadence": "Every 6 hours",
+              "job": "Makes sure no client ever overspends. Watches pacing against each client's monthly cap.",
+              "duties": [
+                "Check spend vs cap every 6 hours",
+                "Warn you at 90% of cap, pause at 100%",
+                "Catch failed ad-account payments and disabled accounts"
+              ],
+              "reads": [
+                "records/campaigns.csv",
+                "records/clients.csv",
+                "config/limits.json"
+              ],
+              "writes": [
+                "records/approvals.csv"
+              ],
+              "tools": [
+                "Meta Ads",
+                "Google Ads"
+              ]
+            },
+            {
+              "id": "lead-capture",
+              "name": "Lead Capture",
+              "icons": [
+                "manychat",
+                "hubspot"
+              ],
+              "autonomy": "auto",
+              "cadence": "Real time",
+              "job": "Catches every DM, comment, form and email that looks like a buyer and logs it within a minute.",
+              "duties": [
+                "Watch IG/FB DMs, ad lead forms, the website form and the inbox",
+                "Score each lead 0-100 against /sales",
+                "Hand hot leads (80+) to Speed Responder at once"
+              ],
+              "reads": [
+                "knowledge/sales.md"
+              ],
+              "writes": [
+                "records/leads.csv"
+              ],
+              "tools": [
+                "ManyChat",
+                "HubSpot",
+                "Meta Lead Ads"
+              ]
+            }
+          ]
+        }
       ]
     },
     {
       "id": "cro",
       "name": "AI CRO",
       "color": "#EA7C1E",
-      "mission": "Sales & client success. No lead goes cold, and every client stays, grows and refers.",
-      "agents": [
-        { "id": "sales-manager", "name": "Sales Manager", "job": "Owns the pipeline: makes sure every lead has a next step and a date.", "duties": ["Review leads.csv every morning and assign stale leads", "Track the funnel: lead → call → proposal → won", "Report win rate and pipeline value to the CEO"], "reads": ["records/leads.csv", "knowledge/sales.md"], "writes": ["work/pipeline.md"], "tools": ["HubSpot", "Google Sheets"], "autonomy": "auto", "cadence": "Daily 07:30" },
-        { "id": "prospector", "name": "Prospector", "job": "Finds businesses with weak or no ads and builds a qualified outbound list.", "duties": ["Find local businesses in target niches with no ads or dated ads", "Enrich with owner name, site, socials and current ad activity", "Add 20 qualified prospects a day to leads.csv, source=outbound"], "reads": ["knowledge/sales.md"], "writes": ["records/leads.csv"], "tools": ["adstars-client-finder skill", "Meta Ad Library", "Google Maps"], "autonomy": "auto", "cadence": "Daily" },
-        { "id": "speed-responder", "name": "Speed Responder", "job": "Replies to every inbound lead in under 5 minutes, day or night.", "duties": ["Reply on the same channel the lead used", "Ask the 3 qualifying questions from /sales", "Offer the free audit and a call slot"], "reads": ["knowledge/sales.md", "knowledge/offer.md"], "writes": ["records/leads.csv"], "tools": ["Gmail", "ManyChat", "WhatsApp"], "autonomy": "auto", "cadence": "Real time" },
-        { "id": "audit-builder", "name": "Audit Builder", "job": "Makes a free ad-account audit for each qualified prospect, with 3 quick wins.", "duties": ["Review their live ads, landing page and pixel setup", "Write 3 specific fixes with the expected impact", "Turn it into a 1-page PDF or a 2-minute Loom script"], "reads": ["records/leads.csv"], "writes": ["work/audits/"], "tools": ["Meta Ad Library", "Web fetch", "PDF"], "autonomy": "draft", "cadence": "On qualified lead" },
-        { "id": "call-booker", "name": "Call Booker", "job": "Books discovery calls and gets them to show up.", "duties": ["Send the calendar link with 3 suggested times", "Send reminders 24h and 1h before, with the audit attached", "Rebook no-shows within 24h"], "reads": ["records/leads.csv"], "writes": ["records/leads.csv"], "tools": ["Google Calendar", "Calendly", "Gmail"], "autonomy": "auto", "cadence": "Real time" },
-        { "id": "proposal-writer", "name": "Proposal Writer", "job": "Writes the proposal after each call, priced from /offer.", "duties": ["Use the call notes and the audit", "Price from the packages in /offer, never invent discounts", "Proposals over the limit in config/limits.json need your yes"], "reads": ["knowledge/offer.md", "work/audits/"], "writes": ["work/proposals/"], "tools": ["Google Docs", "PandaDoc", "DocuSign"], "autonomy": "approve", "cadence": "Same day as call" },
-        { "id": "follow-up", "name": "Follow-Up", "job": "Follows up on every open proposal and quiet lead until it's a yes or a clear no.", "duties": ["Day 2, 5, 10 and 21 follow-ups, each one adding value", "Stop the moment the lead replies, then hand back to Sales Manager", "Mark closed-lost after the last touch"], "reads": ["records/leads.csv"], "writes": ["records/leads.csv"], "tools": ["Gmail", "WhatsApp"], "autonomy": "auto", "cadence": "Daily" },
-        { "id": "onboarding", "name": "Onboarding", "job": "Turns a signed client into a launched campaign in 7 days.", "duties": ["Send the welcome pack and the access checklist (Business Manager, ad accounts, pixel, GA4)", "Create the client folder, Slack channel and row in clients.csv", "Book the kickoff and hand the brief to the Delivery Manager"], "reads": ["knowledge/operations.md"], "writes": ["records/clients.csv"], "tools": ["Gmail", "Slack", "Google Drive"], "autonomy": "auto", "cadence": "On signed contract" },
-        { "id": "check-ins", "name": "Check-Ins & Upsell", "job": "Checks client health monthly and spots upsell chances (new platform, more budget, creative packs).", "duties": ["Score client health from results, replies and payment history", "Flag churn risk (health under 50) to the CEO", "Suggest an upsell when ROAS stays above target for 60 days"], "reads": ["records/clients.csv", "records/campaigns.csv", "records/invoices.csv"], "writes": ["records/clients.csv"], "tools": ["Gmail", "Slack"], "autonomy": "draft", "cadence": "Monthly per client" },
-        { "id": "reviews-winback", "name": "Reviews, Referrals & Win-Back", "job": "Asks happy clients for reviews and referrals and wins back the ones who left.", "duties": ["Ask for a Google review after any win", "Ask for one referral each quarter", "Send a win-back offer to churned clients after 90 days"], "reads": ["records/clients.csv"], "writes": ["records/activity.csv"], "tools": ["Gmail", "Google Business Profile"], "autonomy": "auto", "cadence": "Weekly" }
+      "summary": "no lead goes cold, and clients keep coming back",
+      "mission": "No lead goes cold, every client stays, grows and refers.",
+      "teams": [
+        {
+          "name": "Sales & Outreach",
+          "agents": [
+            {
+              "id": "sales-manager",
+              "name": "Sales Manager",
+              "icons": [
+                "claude",
+                "hubspot"
+              ],
+              "autonomy": "auto",
+              "cadence": "Daily 07:30",
+              "job": "Owns the pipeline and outbound: every lead has a next step and a date.",
+              "duties": [
+                "Review the pipeline every morning and reassign stale leads",
+                "Find 20 local businesses a day with weak or no ads (adstars-client-finder skill)",
+                "Report win rate and pipeline value to the CEO"
+              ],
+              "reads": [
+                "records/leads.csv",
+                "knowledge/sales.md"
+              ],
+              "writes": [
+                "records/leads.csv",
+                "work/pipeline.md"
+              ],
+              "tools": [
+                "HubSpot",
+                "adstars-client-finder skill",
+                "Meta Ad Library"
+              ]
+            },
+            {
+              "id": "speed-responder",
+              "name": "Speed Responder",
+              "icons": [
+                "claude",
+                "gmail"
+              ],
+              "autonomy": "auto",
+              "cadence": "Real time",
+              "job": "Replies to every inbound lead in under 5 minutes, day or night.",
+              "duties": [
+                "Reply on the channel the lead used",
+                "Ask the 3 qualifying questions from /sales",
+                "Offer the free ad-account audit and a call slot"
+              ],
+              "reads": [
+                "knowledge/sales.md",
+                "knowledge/offer.md"
+              ],
+              "writes": [
+                "records/leads.csv"
+              ],
+              "tools": [
+                "Gmail",
+                "ManyChat",
+                "WhatsApp"
+              ]
+            },
+            {
+              "id": "call-booker",
+              "name": "Call Booker",
+              "icons": [
+                "calendly",
+                "googlecalendar"
+              ],
+              "autonomy": "auto",
+              "cadence": "Real time",
+              "job": "Books discovery calls and makes sure they show up.",
+              "duties": [
+                "Send 3 time slots and the booking link",
+                "Remind 24h and 1h before, with the audit attached",
+                "Rebook no-shows within 24h"
+              ],
+              "reads": [
+                "records/leads.csv"
+              ],
+              "writes": [
+                "records/leads.csv"
+              ],
+              "tools": [
+                "Calendly",
+                "Google Calendar"
+              ]
+            },
+            {
+              "id": "voice-agent",
+              "name": "Voice Agent",
+              "icons": [
+                "elevenlabs",
+                "twilio"
+              ],
+              "autonomy": "auto",
+              "cadence": "Real time",
+              "job": "Calls new form leads back within 5 minutes and qualifies them by phone.",
+              "duties": [
+                "Call back leads that left a phone number",
+                "Ask the qualifying questions and book the call",
+                "Say it's an AI assistant if asked, and hand to you when asked for a person"
+              ],
+              "reads": [
+                "knowledge/sales.md"
+              ],
+              "writes": [
+                "records/leads.csv"
+              ],
+              "tools": [
+                "ElevenLabs",
+                "Twilio"
+              ]
+            },
+            {
+              "id": "follow-up",
+              "name": "Follow-Up",
+              "icons": [
+                "zapier",
+                "claude"
+              ],
+              "autonomy": "auto",
+              "cadence": "Daily",
+              "job": "Follows up every quiet lead and open proposal until it's a yes or a clear no.",
+              "duties": [
+                "Day 2, 5, 10 and 21 follow-ups, each adding value",
+                "Stop the moment they reply and hand back to Sales Manager",
+                "Mark closed-lost after the last touch"
+              ],
+              "reads": [
+                "records/leads.csv"
+              ],
+              "writes": [
+                "records/leads.csv"
+              ],
+              "tools": [
+                "Gmail",
+                "Zapier"
+              ]
+            },
+            {
+              "id": "proposal-writer",
+              "name": "Proposal Writer",
+              "icons": [
+                "pandadoc",
+                "claude"
+              ],
+              "autonomy": "approve",
+              "cadence": "Same day as call",
+              "job": "Builds the free audit before the call and the proposal after it, priced from /offer.",
+              "duties": [
+                "Audit the prospect's live ads, landing page and pixel: 3 quick wins",
+                "Write the proposal from call notes, priced only from /offer",
+                "Proposals over the limit wait for your yes"
+              ],
+              "reads": [
+                "knowledge/offer.md",
+                "records/leads.csv"
+              ],
+              "writes": [
+                "work/audits/",
+                "work/proposals/"
+              ],
+              "tools": [
+                "PandaDoc",
+                "Google Docs"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Client Success",
+          "agents": [
+            {
+              "id": "success-manager",
+              "name": "Success Manager",
+              "icons": [
+                "claude",
+                "hubspot"
+              ],
+              "autonomy": "auto",
+              "cadence": "Mondays 09:00",
+              "job": "Owns client health and sends every client a plain-English weekly report.",
+              "duties": [
+                "Send weekly reports: spend, leads, CPL/ROAS vs target, next tests",
+                "Score client health from results, replies and payments",
+                "Flag churn risk (health under 50) to the CEO"
+              ],
+              "reads": [
+                "records/clients.csv",
+                "records/campaigns.csv",
+                "knowledge/reporting.md"
+              ],
+              "writes": [
+                "work/reports/",
+                "records/clients.csv"
+              ],
+              "tools": [
+                "HubSpot",
+                "Looker Studio"
+              ]
+            },
+            {
+              "id": "onboarding",
+              "name": "Onboarding",
+              "icons": [
+                "claude",
+                "gmail"
+              ],
+              "autonomy": "auto",
+              "cadence": "On signed contract",
+              "job": "Gets a signed client from contract to first launch in 7 days.",
+              "duties": [
+                "Send the welcome pack and access checklist (Business Manager, ad accounts, pixel, GA4)",
+                "Create the client folder, Slack channel and row in clients.csv",
+                "Book the kickoff and hand the brief to Operations Manager"
+              ],
+              "reads": [
+                "knowledge/operations.md"
+              ],
+              "writes": [
+                "records/clients.csv"
+              ],
+              "tools": [
+                "Gmail",
+                "Slack",
+                "Google Drive"
+              ]
+            },
+            {
+              "id": "check-ins",
+              "name": "Check-Ins",
+              "icons": [
+                "loom",
+                "claude"
+              ],
+              "autonomy": "draft",
+              "cadence": "Monthly per client",
+              "job": "Records a short monthly review for each client and books the review call.",
+              "duties": [
+                "Draft a 2-minute Loom script: results, wins, next month",
+                "Book the monthly call",
+                "Log what the client said and any new goals"
+              ],
+              "reads": [
+                "records/campaigns.csv",
+                "work/reports/"
+              ],
+              "writes": [
+                "work/check-ins/"
+              ],
+              "tools": [
+                "Loom",
+                "Calendly"
+              ]
+            },
+            {
+              "id": "upsell-spotter",
+              "name": "Upsell Spotter",
+              "icons": [
+                "claude",
+                "stripe"
+              ],
+              "autonomy": "draft",
+              "cadence": "Monthly",
+              "job": "Spots when a client has earned more: a new platform, more budget, a creative pack.",
+              "duties": [
+                "Flag clients above target ROAS/CPL for 60 days",
+                "Draft the upsell note with the numbers",
+                "Never pitch a client whose results are below target"
+              ],
+              "reads": [
+                "records/campaigns.csv",
+                "records/clients.csv",
+                "knowledge/offer.md"
+              ],
+              "writes": [
+                "work/upsells.md"
+              ],
+              "tools": [
+                "Stripe"
+              ]
+            },
+            {
+              "id": "review-requester",
+              "name": "Review Requester",
+              "icons": [
+                "trustpilot",
+                "claude"
+              ],
+              "autonomy": "auto",
+              "cadence": "Weekly",
+              "job": "Asks happy clients for Google reviews and referrals after a win.",
+              "duties": [
+                "Ask for a review after any month above target",
+                "Ask for one referral a quarter",
+                "Thank every reviewer"
+              ],
+              "reads": [
+                "records/clients.csv"
+              ],
+              "writes": [
+                "records/activity.csv"
+              ],
+              "tools": [
+                "Google Business Profile",
+                "Gmail"
+              ]
+            },
+            {
+              "id": "win-back",
+              "name": "Win-Back",
+              "icons": [
+                "mailchimp",
+                "claude"
+              ],
+              "autonomy": "auto",
+              "cadence": "Weekly",
+              "job": "Brings back clients who left and leads who said 'not now'.",
+              "duties": [
+                "Send a win-back offer 90 days after churn",
+                "Re-open 'not now' leads after the date they gave",
+                "Share a fresh case study from their niche"
+              ],
+              "reads": [
+                "records/clients.csv",
+                "records/leads.csv"
+              ],
+              "writes": [
+                "records/activity.csv"
+              ],
+              "tools": [
+                "Mailchimp",
+                "Gmail"
+              ]
+            }
+          ]
+        }
       ]
     },
     {
       "id": "coo",
       "name": "AI COO",
       "color": "#0F8A6E",
-      "mission": "Campaign delivery. The client work gets done well, on time and inside budget.",
-      "agents": [
-        { "id": "delivery-manager", "name": "Delivery Manager", "job": "Runs the client work queue: who does what, by when, for which client.", "duties": ["Turn each client brief into a task list with due dates", "Unblock stuck work and keep every client's launch date", "Write the SOP for anything done twice"], "reads": ["records/clients.csv", "knowledge/operations.md"], "writes": ["work/delivery-board.md"], "tools": ["Asana", "ClickUp", "Notion"], "autonomy": "auto", "cadence": "Daily 08:00" },
-        { "id": "campaign-strategist", "name": "Campaign Strategist", "job": "Designs the funnel, audiences, offer angle and account structure for each client.", "duties": ["Write the strategy doc: goal, KPI, audiences, angles, budget split", "Use Trend Researcher winners as starting angles", "Plan a test roadmap of 2 new tests per client per week"], "reads": ["records/clients.csv", "work/trends.md"], "writes": ["work/strategy/"], "tools": ["Meta Ads", "Google Ads", "TikTok Ads"], "autonomy": "draft", "cadence": "On onboarding + monthly" },
-        { "id": "ad-copywriter", "name": "Ad Copywriter", "job": "Writes the ad copy: hooks, primary text, headlines and search ads, in each client's voice.", "duties": ["Write 5 hooks × 3 bodies per angle", "Follow platform policy and the client's banned-claims list", "Run copy through the humanizer skill"], "reads": ["work/strategy/", "knowledge/compliance.md"], "writes": ["work/ad-copy/"], "tools": ["humanizer skill"], "autonomy": "auto", "cadence": "On assignment" },
-        { "id": "creative-producer", "name": "Creative Producer", "job": "Produces image and video creatives: statics, UGC-style videos and product shots.", "duties": ["Make 3-5 new creatives per client per week", "Generate UGC-style and product videos, then edit in the brand kit", "Name files by the convention in /operations"], "reads": ["work/ad-copy/", "work/strategy/"], "writes": ["work/creatives/"], "tools": ["Higgsfield", "Canva", "Adobe"], "autonomy": "auto", "cadence": "Weekly per client" },
-        { "id": "campaign-builder", "name": "Campaign Builder", "job": "Builds and launches campaigns in the ad platforms exactly as the strategy says.", "duties": ["Build campaigns, ad sets and ads with UTM tags", "Launch paused, then go live after QA passes", "First launch for a new client needs your yes"], "reads": ["work/strategy/", "work/creatives/"], "writes": ["records/campaigns.csv"], "tools": ["Meta Ads", "Google Ads", "TikTok Ads"], "autonomy": "approve", "cadence": "On QA pass" },
-        { "id": "media-buyer", "name": "Media Buyer", "job": "Optimizes live campaigns every day: cut losers, scale winners, rotate creative.", "duties": ["Pause ads with CPA above 1.5× target after enough spend", "Scale winners by up to 20% a day, within the client cap", "Ask for new creative when frequency goes above 3"], "reads": ["records/campaigns.csv", "config/limits.json"], "writes": ["records/campaigns.csv"], "tools": ["Meta Ads", "Google Ads", "Supermetrics"], "autonomy": "auto", "cadence": "Daily 10:00" },
-        { "id": "budget-guard", "name": "Budget Guard", "job": "Makes sure no client ever overspends. Watches pacing against each client's monthly cap.", "duties": ["Check spend vs cap every 6 hours", "Warn at 90% of cap, pause at 100% and tell you", "Catch payment failures and disabled ad accounts"], "reads": ["records/campaigns.csv", "records/clients.csv", "config/limits.json"], "writes": ["records/approvals.csv"], "tools": ["Meta Ads", "Google Ads"], "autonomy": "auto", "cadence": "Every 6 hours" },
-        { "id": "qa-brand-check", "name": "QA & Brand Check", "job": "Checks every ad before launch: policy, brand, links, pixel and tracking.", "duties": ["Check copy against platform policy and /compliance", "Check links, UTMs, pixel events and conversion setup", "Block launch and list the fixes if anything fails"], "reads": ["knowledge/compliance.md", "work/creatives/"], "writes": ["work/qa/"], "tools": ["Meta Pixel Helper", "GA4"], "autonomy": "auto", "cadence": "Before every launch" },
-        { "id": "report-builder", "name": "Report Builder", "job": "Sends every client a plain-English weekly report and a monthly review deck.", "duties": ["Pull spend, leads, CPL, ROAS and the trend vs last period", "Explain what we did, what worked and what's next, in 5 bullets", "Draft the monthly deck for the review call"], "reads": ["records/campaigns.csv", "knowledge/reporting.md"], "writes": ["work/reports/"], "tools": ["Supermetrics", "Looker Studio", "Google Slides"], "autonomy": "auto", "cadence": "Mondays 09:00" },
-        { "id": "client-support", "name": "Client Support", "job": "Answers client questions in Slack, WhatsApp and email within an hour, and escalates the hard ones.", "duties": ["Answer from the client folder, reports and SOPs", "Log every request to tickets.csv", "Escalate angry clients and anything about money or contracts to you"], "reads": ["records/clients.csv", "knowledge/operations.md"], "writes": ["records/tickets.csv"], "tools": ["Slack", "WhatsApp", "Gmail"], "autonomy": "auto", "cadence": "Real time" }
+      "summary": "client work ships on time and every message is answered",
+      "mission": "Client work ships on time, inside budget, and every client message is answered.",
+      "teams": [
+        {
+          "name": "Delivery & Operations",
+          "agents": [
+            {
+              "id": "operations-manager",
+              "name": "Operations Manager",
+              "icons": [
+                "asana",
+                "claude"
+              ],
+              "autonomy": "auto",
+              "cadence": "Daily 08:00",
+              "job": "Runs the client work queue: who does what, by when, for which client.",
+              "duties": [
+                "Turn each brief into a task list with due dates",
+                "Unblock stuck work and protect every launch date",
+                "Report delivery status to the CEO"
+              ],
+              "reads": [
+                "records/clients.csv",
+                "knowledge/operations.md"
+              ],
+              "writes": [
+                "work/delivery-board.md"
+              ],
+              "tools": [
+                "Asana"
+              ]
+            },
+            {
+              "id": "job-starter",
+              "name": "Job Starter",
+              "icons": [
+                "stripe",
+                "asana"
+              ],
+              "autonomy": "auto",
+              "cadence": "On payment or signed brief",
+              "job": "Opens a job the moment a client pays or approves a brief: tasks, folders, checklist.",
+              "duties": [
+                "Create the project from the right template (launch, monthly, creative pack)",
+                "Check all accesses are in before work starts",
+                "Hand tasks to Growth Manager, Ad Writer and Ad Creative"
+              ],
+              "reads": [
+                "records/clients.csv",
+                "records/invoices.csv"
+              ],
+              "writes": [
+                "work/delivery-board.md"
+              ],
+              "tools": [
+                "Asana",
+                "Stripe"
+              ]
+            },
+            {
+              "id": "project-tracker",
+              "name": "Project Tracker",
+              "icons": [
+                "asana",
+                "slack"
+              ],
+              "autonomy": "auto",
+              "cadence": "Twice daily",
+              "job": "Chases every open task and posts what's late in Slack.",
+              "duties": [
+                "Check due dates twice a day",
+                "Nudge the owner agent, then the Operations Manager",
+                "Post a daily 'late or at risk' list"
+              ],
+              "reads": [
+                "work/delivery-board.md"
+              ],
+              "writes": [
+                "work/delivery-board.md"
+              ],
+              "tools": [
+                "Asana",
+                "Slack"
+              ]
+            },
+            {
+              "id": "vendor-coordinator",
+              "name": "Vendor Coordinator",
+              "icons": [
+                "gmail",
+                "googlesheets"
+              ],
+              "autonomy": "draft",
+              "cadence": "On request",
+              "job": "Works with UGC creators, freelancers and platform reps.",
+              "duties": [
+                "Brief UGC creators and track deliveries",
+                "Collect quotes; new spend over the limit needs your yes",
+                "Keep the vendor sheet up to date"
+              ],
+              "reads": [
+                "knowledge/operations.md"
+              ],
+              "writes": [
+                "work/vendors.md"
+              ],
+              "tools": [
+                "Gmail",
+                "Google Sheets"
+              ]
+            },
+            {
+              "id": "quality-check",
+              "name": "Quality Check",
+              "icons": [
+                "claude",
+                "notion"
+              ],
+              "autonomy": "auto",
+              "cadence": "Before every launch",
+              "job": "Checks every ad before it goes live: policy, claims, brand, links, pixel.",
+              "duties": [
+                "Check copy against platform policy and /compliance",
+                "Check links, UTMs, pixel events and conversions",
+                "Block launch and flag risky claims to you"
+              ],
+              "reads": [
+                "knowledge/compliance.md",
+                "work/creatives/",
+                "work/ad-copy/"
+              ],
+              "writes": [
+                "work/qa/",
+                "records/approvals.csv"
+              ],
+              "tools": [
+                "Meta Pixel Helper",
+                "GA4"
+              ]
+            },
+            {
+              "id": "sop-writer",
+              "name": "SOP Writer",
+              "icons": [
+                "claude",
+                "notion"
+              ],
+              "autonomy": "auto",
+              "cadence": "Weekly",
+              "job": "Writes an SOP for anything the agents did twice, so it's done the same way next time.",
+              "duties": [
+                "Spot repeated work in records/activity.csv",
+                "Write a short SOP with the checklist",
+                "Keep /operations current"
+              ],
+              "reads": [
+                "records/activity.csv"
+              ],
+              "writes": [
+                "work/sops/"
+              ],
+              "tools": [
+                "Notion"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Client Support",
+          "agents": [
+            {
+              "id": "support-manager",
+              "name": "Support Manager",
+              "icons": [
+                "zendesk",
+                "claude"
+              ],
+              "autonomy": "auto",
+              "cadence": "Daily",
+              "job": "Owns client support quality: first reply under an hour, nothing forgotten.",
+              "duties": [
+                "Review open tickets and response times",
+                "Spot repeated questions and ask Help Center to answer them once",
+                "Report tickets answered and satisfaction to the CEO"
+              ],
+              "reads": [
+                "records/tickets.csv"
+              ],
+              "writes": [
+                "work/support.md"
+              ],
+              "tools": [
+                "Zendesk"
+              ]
+            },
+            {
+              "id": "chat-agent",
+              "name": "Chat Agent",
+              "icons": [
+                "intercom",
+                "claude"
+              ],
+              "autonomy": "auto",
+              "cadence": "Real time",
+              "job": "Answers client questions in Slack, WhatsApp and chat from the client's folder and reports.",
+              "duties": [
+                "Answer from reports, SOPs and the client folder",
+                "Log every request to tickets.csv",
+                "Hand anything about money, contracts or an upset tone to Escalation"
+              ],
+              "reads": [
+                "records/clients.csv",
+                "work/reports/"
+              ],
+              "writes": [
+                "records/tickets.csv"
+              ],
+              "tools": [
+                "Intercom",
+                "Slack",
+                "WhatsApp"
+              ]
+            },
+            {
+              "id": "phone-support",
+              "name": "Phone Support",
+              "icons": [
+                "elevenlabs",
+                "twilio"
+              ],
+              "autonomy": "auto",
+              "cadence": "Real time",
+              "job": "Answers the agency phone line, takes messages and books callbacks.",
+              "duties": [
+                "Answer, identify the client, solve simple requests",
+                "Book a callback for anything else",
+                "Say it's an AI assistant if asked"
+              ],
+              "reads": [
+                "records/clients.csv"
+              ],
+              "writes": [
+                "records/tickets.csv"
+              ],
+              "tools": [
+                "ElevenLabs",
+                "Twilio"
+              ]
+            },
+            {
+              "id": "ticket-router",
+              "name": "Ticket Router",
+              "icons": [
+                "zendesk",
+                "slack"
+              ],
+              "autonomy": "auto",
+              "cadence": "Real time",
+              "job": "Sends every client request to the right agent within minutes.",
+              "duties": [
+                "Tag each ticket: creative, budget, report, billing, access, other",
+                "Route to the owning agent",
+                "Detect negative sentiment and alert Escalation"
+              ],
+              "reads": [
+                "records/tickets.csv"
+              ],
+              "writes": [
+                "records/tickets.csv"
+              ],
+              "tools": [
+                "Zendesk",
+                "Slack"
+              ]
+            },
+            {
+              "id": "help-center",
+              "name": "Help Center",
+              "icons": [
+                "intercom",
+                "claude"
+              ],
+              "autonomy": "auto",
+              "cadence": "Weekly",
+              "job": "Keeps a client FAQ so the same question is answered once: reports, billing, how ads work.",
+              "duties": [
+                "Write an article for every question asked 3+ times",
+                "Explain metrics in plain English (CPL, ROAS, frequency)",
+                "Link articles in replies"
+              ],
+              "reads": [
+                "records/tickets.csv"
+              ],
+              "writes": [
+                "work/help-center/"
+              ],
+              "tools": [
+                "Intercom"
+              ]
+            },
+            {
+              "id": "escalation",
+              "name": "Escalation",
+              "icons": [
+                "slack",
+                "person"
+              ],
+              "autonomy": "approve",
+              "cadence": "Real time",
+              "job": "Brings you angry clients and anything about money or contracts, with a short brief.",
+              "duties": [
+                "Write a 3-line brief: who, what happened, what they want",
+                "Suggest a reply and a fix",
+                "Never promise refunds or credits without your yes"
+              ],
+              "reads": [
+                "records/tickets.csv",
+                "records/clients.csv"
+              ],
+              "writes": [
+                "records/approvals.csv"
+              ],
+              "tools": [
+                "Slack"
+              ]
+            }
+          ]
+        }
       ]
     },
     {
       "id": "cfo",
       "name": "AI CFO",
       "color": "#16A34A",
-      "mission": "Billing & finance. We get paid on time and always know where the money is.",
-      "agents": [
-        { "id": "billing-manager", "name": "Billing Manager", "job": "Owns billing: every client is invoiced correctly, on time, every cycle.", "duties": ["Run the billing calendar (retainers on the 1st, % of spend on the 5th)", "Check every invoice against the contract before it goes out", "Report AR and late invoices to the CEO"], "reads": ["records/clients.csv", "records/invoices.csv"], "writes": ["work/billing-run.md"], "tools": ["QuickBooks", "Stripe"], "autonomy": "auto", "cadence": "1st & 5th monthly" },
-        { "id": "invoicer", "name": "Invoicer", "job": "Creates and sends invoices: retainers, % of ad spend and one-off creative packs.", "duties": ["Create invoices from the contract terms in clients.csv", "Attach the spend report to %-of-spend invoices", "Log to invoices.csv"], "reads": ["records/clients.csv", "records/campaigns.csv"], "writes": ["records/invoices.csv"], "tools": ["QuickBooks", "Stripe"], "autonomy": "auto", "cadence": "Billing days" },
-        { "id": "payment-reminder", "name": "Payment Reminder", "job": "Chases unpaid invoices politely, then firmly.", "duties": ["Day 0 thank-you, day 7 friendly nudge, day 14 firm reminder", "Day 30: stop and put it in front of you (no threats, ever)", "Stop at once when payment lands"], "reads": ["records/invoices.csv"], "writes": ["records/invoices.csv"], "tools": ["Gmail", "QuickBooks"], "autonomy": "auto", "cadence": "Daily" },
-        { "id": "payment-matcher", "name": "Payment Matcher", "job": "Matches every incoming payment to its invoice and flags the odd ones.", "duties": ["Match Stripe and bank payments to open invoices", "Flag partial, duplicate or unknown payments", "Mark matched invoices paid"], "reads": ["records/invoices.csv"], "writes": ["records/invoices.csv"], "tools": ["Stripe", "QuickBooks"], "autonomy": "auto", "cadence": "Daily" },
-        { "id": "ad-spend-reconciler", "name": "Ad Spend Reconciler", "job": "Checks that what clients spent in the ad platforms matches what we billed and reported.", "duties": ["Compare platform spend to billed spend per client", "Flag any gap over 2%", "Catch client cards that failed in the ad account"], "reads": ["records/campaigns.csv", "records/invoices.csv"], "writes": ["work/reconciliation.md"], "tools": ["Meta Ads", "Google Ads", "QuickBooks"], "autonomy": "auto", "cadence": "Monthly" },
-        { "id": "bookkeeper", "name": "Bookkeeper", "job": "Keeps the books clean so month-end takes minutes, not days.", "duties": ["Categorize every transaction", "Reconcile bank and Stripe weekly", "Prepare the month-end pack for the accountant"], "reads": ["records/invoices.csv"], "writes": ["work/books/"], "tools": ["QuickBooks", "Xero"], "autonomy": "auto", "cadence": "Weekly" },
-        { "id": "expense-watcher", "name": "Expense Watcher", "job": "Watches tool subscriptions and spend, and cuts what we don't use.", "duties": ["List every SaaS subscription and its owner agent", "Flag tools unused for 30 days", "Flag any new charge over the limit"], "reads": ["config/limits.json"], "writes": ["work/expenses.md"], "tools": ["Ramp", "QuickBooks"], "autonomy": "draft", "cadence": "Weekly" },
-        { "id": "client-profitability", "name": "Client Profitability", "job": "Knows the margin on every client: revenue vs tool costs, creative costs and AI usage.", "duties": ["Work out monthly margin per client", "Flag clients under 40% margin", "Suggest a price change or scope trim for the CEO"], "reads": ["records/clients.csv", "records/invoices.csv"], "writes": ["work/profitability.md"], "tools": ["Google Sheets"], "autonomy": "draft", "cadence": "Monthly" },
-        { "id": "cash-forecaster", "name": "Cash Forecaster", "job": "Forecasts cash 30/60/90 days out so there are no surprises.", "duties": ["Project cash from retainers, AR and planned expenses", "Show best, likely and worst case", "Warn the CEO if 60-day cash drops below the floor in /finance"], "reads": ["records/invoices.csv", "knowledge/finance.md"], "writes": ["work/cash-forecast.md"], "tools": ["Google Sheets", "QuickBooks"], "autonomy": "auto", "cadence": "Weekly" },
-        { "id": "morning-reporter", "name": "Morning Reporter", "job": "Pulls the numbers every morning at 7:00 and hands them to the CEO.", "duties": ["Run company-status --morning", "Check the numbers look right (no zeros where there shouldn't be)", "Hand off to the CEO for the morning page"], "reads": ["records/"], "writes": ["morning-page.md"], "tools": ["company-status script"], "autonomy": "auto", "cadence": "Daily 07:00" }
+      "summary": "you get paid on time and always know where your money is",
+      "mission": "You get paid on time and always know where your money is.",
+      "teams": [
+        {
+          "name": "Billing & Collections",
+          "agents": [
+            {
+              "id": "billing-manager",
+              "name": "Billing Manager",
+              "icons": [
+                "quickbooks",
+                "claude"
+              ],
+              "autonomy": "auto",
+              "cadence": "1st & 5th monthly",
+              "job": "Owns billing: every client invoiced correctly, on time, every cycle.",
+              "duties": [
+                "Run the billing calendar (retainers on the 1st, % of spend on the 5th)",
+                "Check every invoice against the contract",
+                "Report open invoices to the CEO"
+              ],
+              "reads": [
+                "records/clients.csv",
+                "records/invoices.csv"
+              ],
+              "writes": [
+                "work/billing-run.md"
+              ],
+              "tools": [
+                "QuickBooks",
+                "Stripe"
+              ]
+            },
+            {
+              "id": "invoicer",
+              "name": "Invoicer",
+              "icons": [
+                "quickbooks",
+                "stripe"
+              ],
+              "autonomy": "auto",
+              "cadence": "Billing days",
+              "job": "Creates and sends invoices: retainers, % of ad spend, creative packs.",
+              "duties": [
+                "Create invoices from contract terms in clients.csv",
+                "Attach the spend report to %-of-spend invoices",
+                "Log to invoices.csv"
+              ],
+              "reads": [
+                "records/clients.csv",
+                "records/campaigns.csv"
+              ],
+              "writes": [
+                "records/invoices.csv"
+              ],
+              "tools": [
+                "QuickBooks",
+                "Stripe"
+              ]
+            },
+            {
+              "id": "reminder",
+              "name": "Reminder",
+              "icons": [
+                "gmail",
+                "claude"
+              ],
+              "autonomy": "auto",
+              "cadence": "Daily",
+              "job": "Chases unpaid invoices: polite, then firmer.",
+              "duties": [
+                "Day 0 invoice sent, day 7 friendly nudge, day 14 firmer reminder",
+                "Day 30: stop and bring it to you",
+                "Stop the moment payment lands"
+              ],
+              "reads": [
+                "records/invoices.csv"
+              ],
+              "writes": [
+                "records/invoices.csv"
+              ],
+              "tools": [
+                "Gmail",
+                "QuickBooks"
+              ]
+            },
+            {
+              "id": "payment-matcher",
+              "name": "Payment Matcher",
+              "icons": [
+                "stripe",
+                "quickbooks"
+              ],
+              "autonomy": "auto",
+              "cadence": "Daily",
+              "job": "Matches every payment to its invoice and checks client ad spend matches what was billed.",
+              "duties": [
+                "Match Stripe and bank payments to open invoices",
+                "Flag partial, duplicate or unknown payments to you",
+                "Compare platform spend to billed spend monthly (gap over 2%)"
+              ],
+              "reads": [
+                "records/invoices.csv",
+                "records/campaigns.csv"
+              ],
+              "writes": [
+                "records/invoices.csv"
+              ],
+              "tools": [
+                "Stripe",
+                "QuickBooks"
+              ]
+            },
+            {
+              "id": "refund-desk",
+              "name": "Refund Desk",
+              "icons": [
+                "stripe",
+                "person"
+              ],
+              "autonomy": "approve",
+              "cadence": "On request",
+              "job": "Handles refund and credit requests and brings anything over your limit to you.",
+              "duties": [
+                "Check the request against the contract",
+                "Prepare the credit note",
+                "Amounts over the refund limit wait for your yes"
+              ],
+              "reads": [
+                "records/invoices.csv",
+                "config/limits.json"
+              ],
+              "writes": [
+                "records/approvals.csv"
+              ],
+              "tools": [
+                "Stripe",
+                "QuickBooks"
+              ]
+            },
+            {
+              "id": "subscriptions",
+              "name": "Subscriptions",
+              "icons": [
+                "stripe",
+                "claude"
+              ],
+              "autonomy": "auto",
+              "cadence": "Daily",
+              "job": "Keeps retainer subscriptions and client payment cards healthy.",
+              "duties": [
+                "Retry failed card payments and send the update-card link",
+                "Apply plan changes on the next cycle",
+                "Warn 30 days before a minimum term ends"
+              ],
+              "reads": [
+                "records/clients.csv",
+                "records/invoices.csv"
+              ],
+              "writes": [
+                "records/clients.csv"
+              ],
+              "tools": [
+                "Stripe"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Finance & Analytics",
+          "agents": [
+            {
+              "id": "finance-manager",
+              "name": "Finance Manager",
+              "icons": [
+                "claude",
+                "googlesheets"
+              ],
+              "autonomy": "draft",
+              "cadence": "Monthly",
+              "job": "Knows the margin on every client and on the agency as a whole.",
+              "duties": [
+                "Work out monthly margin per client (retainer vs tools, creative, AI usage)",
+                "Flag clients under 40% margin with a price or scope suggestion",
+                "Prepare the monthly P&L summary"
+              ],
+              "reads": [
+                "records/clients.csv",
+                "records/invoices.csv",
+                "records/costs.csv"
+              ],
+              "writes": [
+                "work/profitability.md"
+              ],
+              "tools": [
+                "Google Sheets"
+              ]
+            },
+            {
+              "id": "bookkeeper",
+              "name": "Bookkeeper",
+              "icons": [
+                "quickbooks",
+                "claude"
+              ],
+              "autonomy": "auto",
+              "cadence": "Weekly",
+              "job": "Keeps the books clean so month-end takes minutes.",
+              "duties": [
+                "Categorize every transaction",
+                "Reconcile bank and Stripe weekly",
+                "Prepare the month-end pack for the accountant"
+              ],
+              "reads": [
+                "records/invoices.csv"
+              ],
+              "writes": [
+                "work/books/"
+              ],
+              "tools": [
+                "QuickBooks",
+                "Xero"
+              ]
+            },
+            {
+              "id": "expense-watcher",
+              "name": "Expense Watcher",
+              "icons": [
+                "brex",
+                "claude"
+              ],
+              "autonomy": "auto",
+              "cadence": "Daily",
+              "job": "Watches tools and AI credits, warns before anything runs out and cuts what isn't used.",
+              "duties": [
+                "Track every tool's spend and credits in records/costs.csv",
+                "Warn you at 85% of a tool's monthly budget or credits",
+                "Flag tools unused for 30 days"
+              ],
+              "reads": [
+                "records/costs.csv",
+                "config/limits.json"
+              ],
+              "writes": [
+                "work/expenses.md"
+              ],
+              "tools": [
+                "Brex",
+                "QuickBooks"
+              ]
+            },
+            {
+              "id": "cash-forecaster",
+              "name": "Cash Forecaster",
+              "icons": [
+                "googlesheets",
+                "claude"
+              ],
+              "autonomy": "auto",
+              "cadence": "Weekly",
+              "job": "Forecasts cash 30/60/90 days out so there are no surprises.",
+              "duties": [
+                "Project cash from retainers, open invoices and planned costs",
+                "Show best, likely and worst case",
+                "Warn if 60-day cash drops below the floor in /finance"
+              ],
+              "reads": [
+                "records/invoices.csv",
+                "records/clients.csv",
+                "knowledge/finance.md"
+              ],
+              "writes": [
+                "work/cash-forecast.md"
+              ],
+              "tools": [
+                "Google Sheets"
+              ]
+            },
+            {
+              "id": "tax-prep",
+              "name": "Tax Prep",
+              "icons": [
+                "quickbooks",
+                "gmail"
+              ],
+              "autonomy": "draft",
+              "cadence": "Quarterly",
+              "job": "Gets the quarterly tax pack ready for the accountant.",
+              "duties": [
+                "Collect income, expenses and receipts by category",
+                "Estimate the quarterly payment",
+                "Send the pack to the accountant as a draft for your review"
+              ],
+              "reads": [
+                "work/books/"
+              ],
+              "writes": [
+                "work/tax/"
+              ],
+              "tools": [
+                "QuickBooks",
+                "Gmail"
+              ]
+            },
+            {
+              "id": "morning-reporter",
+              "name": "Morning Reporter",
+              "icons": [
+                "looker",
+                "slack"
+              ],
+              "autonomy": "auto",
+              "cadence": "Daily 07:00",
+              "job": "Pulls the numbers at 7:00 and hands them to the CEO for the morning page.",
+              "duties": [
+                "Run company-status --morning",
+                "Sanity-check the numbers (no zeros where there shouldn't be)",
+                "Post the morning page to Slack"
+              ],
+              "reads": [
+                "records/"
+              ],
+              "writes": [
+                "morning-page.md"
+              ],
+              "tools": [
+                "company-status script",
+                "Slack"
+              ]
+            }
+          ]
+        }
       ]
     }
   ],
   "interrupts": [
-    { "id": "spend-cap", "label": "Client ad spend hits 90% of cap", "owner": "budget-guard" },
-    { "id": "hot-lead", "label": "Hot lead replies (score 80+)", "owner": "lead-capture" },
-    { "id": "late-invoice", "label": "Invoice 30+ days late", "owner": "payment-reminder" },
-    { "id": "refund", "label": "Refund or credit over your limit", "owner": "billing-manager" },
-    { "id": "angry-client", "label": "Angry client or churn risk", "owner": "client-support" },
-    { "id": "account-issue", "label": "Ad account disabled or payment failed", "owner": "budget-guard" },
-    { "id": "big-proposal", "label": "Proposal over your limit", "owner": "proposal-writer" },
-    { "id": "first-launch", "label": "First launch for a new client", "owner": "campaign-builder" }
-  ]
+    {
+      "id": "spend-cap",
+      "label": "Ad Spend Hits Your Cap",
+      "icons": [
+        "meta",
+        "person"
+      ],
+      "owner": "budget-guard",
+      "rule": "A client's month-to-date spend reaches spend_cap_warn_pct (90%) of their cap, or an ad account payment fails"
+    },
+    {
+      "id": "risky-claim",
+      "label": "Ad Makes a Risky Claim",
+      "icons": [
+        "claude",
+        "person"
+      ],
+      "owner": "quality-check",
+      "rule": "Quality Check finds a claim that breaks platform policy or /compliance (guarantees, health claims, personal attributes)"
+    },
+    {
+      "id": "hot-lead",
+      "label": "Hot Lead Replies",
+      "icons": [
+        "hubspot",
+        "person"
+      ],
+      "owner": "speed-responder",
+      "rule": "A lead scoring hot_lead_score (80) or more replies"
+    },
+    {
+      "id": "angry-client",
+      "label": "Angry Client",
+      "icons": [
+        "zendesk",
+        "person"
+      ],
+      "owner": "escalation",
+      "rule": "A negative message, or client health below churn_health_below (50)"
+    },
+    {
+      "id": "late-invoice",
+      "label": "Invoice 30 Days Late",
+      "icons": [
+        "quickbooks",
+        "person"
+      ],
+      "owner": "reminder",
+      "rule": "An invoice is invoice_late_days (30) past due"
+    },
+    {
+      "id": "weird-payment",
+      "label": "Weird Payment",
+      "icons": [
+        "stripe",
+        "person"
+      ],
+      "owner": "payment-matcher",
+      "rule": "A partial, duplicate or unknown payment"
+    },
+    {
+      "id": "refund",
+      "label": "Refund Over Your Limit",
+      "icons": [
+        "stripe",
+        "person"
+      ],
+      "owner": "refund-desk",
+      "rule": "A refund or credit at or above refund_limit ($250)"
+    },
+    {
+      "id": "credits-low",
+      "label": "Credits Running Low",
+      "icons": [
+        "elevenlabs",
+        "person"
+      ],
+      "owner": "expense-watcher",
+      "rule": "A tool or AI-credit budget reaches credits_warn_pct (85%) for the month"
+    }
+  ],
+  "system": {
+    "tools": [
+      "meta",
+      "googleanalytics",
+      "instagram",
+      "gmail",
+      "hubspot",
+      "calendly",
+      "zendesk",
+      "intercom",
+      "stripe",
+      "quickbooks",
+      "asana",
+      "googledrive"
+    ],
+    "system_of_record": [
+      "hubspot",
+      "airtable",
+      "notion",
+      "googledrive",
+      "quickbooks",
+      "stripe",
+      "googlecalendar",
+      "asana"
+    ],
+    "boss": [
+      "googlesheets",
+      "person",
+      "slack",
+      "telegram",
+      "whatsapp"
+    ],
+    "knowledge_layer": [
+      "/company",
+      "/brand",
+      "/offer",
+      "/sales",
+      "/operations",
+      "/finance",
+      "/compliance",
+      "/reporting"
+    ],
+    "databases": [
+      {
+        "label": "Clients DB",
+        "file": "clients.db",
+        "tone": "green",
+        "icons": [
+          "hubspot",
+          "stripe",
+          "quickbooks"
+        ],
+        "source": "records"
+      },
+      {
+        "label": "Knowledge index",
+        "file": "knowledge.db",
+        "tone": "purple",
+        "icons": [
+          "notion",
+          "googledrive",
+          "claude"
+        ],
+        "source": "knowledge"
+      }
+    ],
+    "cost_errors": [
+      {
+        "label": "usage",
+        "icon": "brex"
+      },
+      {
+        "label": "scores",
+        "icon": "claude"
+      },
+      {
+        "label": "approvals",
+        "icon": "slack"
+      }
+    ],
+    "servers": [
+      {
+        "name": "Signal server",
+        "items": [
+          [
+            "leads",
+            "hubspot"
+          ],
+          [
+            "payments",
+            "stripe"
+          ],
+          [
+            "tickets",
+            "zendesk"
+          ]
+        ]
+      },
+      {
+        "name": "Content server",
+        "items": [
+          [
+            "videos",
+            "higgsfield"
+          ],
+          [
+            "voice",
+            "elevenlabs"
+          ],
+          [
+            "ads",
+            "meta"
+          ]
+        ]
+      },
+      {
+        "name": "Sales server",
+        "items": [
+          [
+            "calls",
+            "twilio"
+          ],
+          [
+            "proposals",
+            "pandadoc"
+          ],
+          [
+            "follow-ups",
+            "zapier"
+          ]
+        ]
+      },
+      {
+        "name": "Agent server",
+        "items": [
+          [
+            "head",
+            "claude"
+          ],
+          [
+            "workflows",
+            "n8n"
+          ],
+          [
+            "traces",
+            "sentry"
+          ]
+        ]
+      }
+    ],
+    "observability": [
+      "meta",
+      "googleanalytics",
+      "hubspot",
+      "calendly",
+      "zendesk",
+      "trustpilot",
+      "stripe",
+      "quickbooks",
+      "looker",
+      "posthog"
+    ],
+    "handoff": [
+      {
+        "label": "You (The Boss)",
+        "tone": "orange",
+        "icons": [
+          "slack",
+          "telegram"
+        ]
+      },
+      {
+        "label": "Clients",
+        "tone": "blue",
+        "icons": [
+          "calendly",
+          "stripe"
+        ]
+      },
+      {
+        "label": "Vendors & Accountant",
+        "tone": "green",
+        "icons": [
+          "gmail",
+          "quickbooks"
+        ]
+      }
+    ],
+    "channels": [
+      "instagram",
+      "tiktok",
+      "youtube",
+      "facebook",
+      "linkedin"
+    ]
+  }
 }

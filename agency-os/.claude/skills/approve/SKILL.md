@@ -16,14 +16,14 @@ Read `morning-page.md`, section `## 3 · What needs your yes`. Numbers in the bo
 - If an answer is unclear, ask once. Never assume a yes.
 
 ## 3. Record each decision
-For items that came from `records/approvals.csv`, set `status` to `approved` or `rejected` and add the condition to the summary in brackets. For items raised by the status script (hot lead, spend cap, late invoice, churn, account issue), add a new row to `records/approvals.csv` with the decision so there's a record: `id` = next `A###`, `created` = now (UTC, `YYYY-MM-DD HH:MM`), `agent` = owner, `type`, `summary`, `amount`, `status`.
+For items that came from `records/approvals.csv`, set `status` to `approved` or `rejected` and add the condition to the summary in brackets. For items raised by the status script (hot lead, spend cap, risky claim, angry client, late invoice, weird payment, refund, credits low), add a new row to `records/approvals.csv` with the decision so there's a record: `id` = next `A###`, `created` = now (UTC, `YYYY-MM-DD HH:MM`), `agent` = owner, `type`, `summary`, `amount`, `status`.
 
 ## 4. Hand the work back
 For each **approved** item, launch the owner agent (the `from …` agent on the morning page, an id in `.claude/agents/`) with:
 
 > The boss approved: <item>. Condition: <condition or none>. Finish it now and hand back.
 
-For each **rejected** item, tell the owner agent to close it out (e.g. Proposal Writer revises or drops the proposal; Billing Manager tells the client the credit can't be issued, politely, as a draft for the boss).
+For each **rejected** item, tell the owner agent to close it out (e.g. Proposal Writer revises or drops the proposal; Refund Desk tells the client the credit can't be issued, politely, as a draft for the boss).
 
 Rules that hold even with a yes: everything in "Never, even with a yes" in `knowledge/guardrails.md`.
 

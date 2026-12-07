@@ -1,33 +1,33 @@
 id,created,client_id,channel,subject,status,sentiment
-T2100,2026-12-06 09:44,C07,email,Can we add a Mother's Day offer?,answered,neutral
-T2101,2026-12-06 09:44,C04,email,New photos for ads,answered,neutral
-T2102,2026-12-06 10:23,C03,email,Pause ads over the holiday,answered,neutral
-T2103,2026-12-06 11:30,C09,slack,Change landing page phone number,answered,neutral
-T2104,2026-12-06 20:09,C11,email,Approve new creatives,answered,neutral
-T2105,2026-12-06 21:33,C07,whatsapp,Change landing page phone number,answered,neutral
-T2106,2026-12-06 15:35,C03,whatsapp,New photos for ads,answered,neutral
-T2107,2026-12-06 12:44,C11,whatsapp,Where is this week's report?,answered,neutral
-T2108,2026-12-06 10:50,C08,slack,Change landing page phone number,answered,neutral
-T2109,2026-12-06 19:20,C06,whatsapp,How many leads this week?,answered,neutral
-T2110,2026-12-06 13:57,C03,slack,Where is this week's report?,answered,neutral
-T2111,2026-12-06 14:16,C06,whatsapp,Add my manager to Slack,answered,neutral
-T2112,2026-12-06 21:54,C01,whatsapp,Approve new creatives,answered,neutral
-T2113,2026-12-06 13:23,C06,whatsapp,Add my manager to Slack,answered,neutral
-T2114,2026-12-06 20:16,C07,slack,Can we add a Mother's Day offer?,answered,neutral
-T2115,2026-12-06 22:32,C07,whatsapp,Pause ads over the holiday,answered,neutral
-T2116,2026-12-06 15:25,C08,whatsapp,Where is this week's report?,answered,neutral
-T2117,2026-12-06 20:43,C01,email,Approve new creatives,answered,neutral
-T2118,2026-12-06 21:25,C04,whatsapp,Where is this week's report?,answered,neutral
-T2119,2026-12-06 14:33,C05,slack,Lead quality question,answered,neutral
-T2120,2026-12-06 16:27,C07,email,Pause ads over the holiday,answered,neutral
-T2121,2026-12-06 14:50,C01,slack,How many leads this week?,answered,neutral
-T2122,2026-12-07 01:36,C07,whatsapp,How many leads this week?,answered,neutral
-T2123,2026-12-07 02:36,C01,slack,Lead quality question,answered,neutral
-T2124,2026-12-07 03:55,C01,email,Change landing page phone number,answered,neutral
-T2125,2026-12-07 02:51,C07,email,Approve new creatives,answered,neutral
-T2126,2026-12-07 00:35,C05,email,Can we add a Mother's Day offer?,answered,neutral
-T2127,2026-12-07 02:03,C10,slack,New photos for ads,answered,neutral
-T2128,2026-12-07 04:29,C03,slack,Change landing page phone number,answered,neutral
-T2129,2026-12-07 02:20,C08,whatsapp,New photos for ads,answered,neutral
-T2130,2026-12-07 06:34,C10,whatsapp,Change landing page phone number,answered,neutral
+T2100,2026-12-06 17:57,C02,slack,Invoice copy please,answered,neutral
+T2101,2026-12-06 13:44,C03,slack,Lead quality question,answered,neutral
+T2102,2026-12-06 11:47,C07,slack,Pause ads over the holiday,answered,neutral
+T2103,2026-12-06 19:06,C06,email,Where is this week's report?,answered,neutral
+T2104,2026-12-06 23:55,C10,email,Pause ads over the holiday,answered,neutral
+T2105,2026-12-06 16:25,C06,whatsapp,Pause ads over the holiday,answered,neutral
+T2106,2026-12-06 11:24,C03,slack,Invoice copy please,answered,neutral
+T2107,2026-12-06 22:32,C02,slack,Approve new creatives,answered,neutral
+T2108,2026-12-06 19:02,C05,email,Lead quality question,answered,neutral
+T2109,2026-12-06 15:32,C08,slack,Add my manager to Slack,answered,neutral
+T2110,2026-12-06 11:03,C02,whatsapp,New photos for ads,answered,neutral
+T2111,2026-12-06 16:25,C11,email,Add my manager to Slack,answered,neutral
+T2112,2026-12-06 09:34,C10,whatsapp,Lead quality question,answered,neutral
+T2113,2026-12-06 15:30,C11,email,New photos for ads,answered,neutral
+T2114,2026-12-06 17:08,C01,email,Pause ads over the holiday,answered,neutral
+T2115,2026-12-06 17:20,C07,whatsapp,Change landing page phone number,answered,neutral
+T2116,2026-12-06 19:24,C02,email,Invoice copy please,answered,neutral
+T2117,2026-12-06 09:57,C10,email,Change landing page phone number,answered,neutral
+T2118,2026-12-06 12:36,C02,whatsapp,Pause ads over the holiday,answered,neutral
+T2119,2026-12-06 14:18,C05,whatsapp,Change landing page phone number,answered,neutral
+T2120,2026-12-06 17:53,C07,whatsapp,Approve new creatives,answered,neutral
+T2121,2026-12-06 08:07,C08,slack,How many leads this week?,answered,neutral
+T2122,2026-12-07 03:25,C07,slack,How many leads this week?,answered,neutral
+T2123,2026-12-07 00:10,C04,whatsapp,Add my manager to Slack,answered,neutral
+T2124,2026-12-07 00:40,C05,slack,Approve new creatives,answered,neutral
+T2125,2026-12-07 04:55,C10,slack,Pause ads over the holiday,answered,neutral
+T2126,2026-12-07 02:53,C01,slack,Can we add a Mother's Day offer?,answered,neutral
+T2127,2026-12-07 05:12,C03,email,Change landing page phone number,answered,neutral
+T2128,2026-12-07 02:00,C05,whatsapp,Lead quality question,answered,neutral
+T2129,2026-12-07 04:21,C03,email,Pause ads over the holiday,answered,neutral
+T2130,2026-12-07 05:37,C05,whatsapp,Can we add a Mother's Day offer?,answered,neutral
 T2131,2026-12-07 05:20,C05,whatsapp,Leads are junk this month. Thinking of cancelling.,escalated,negative

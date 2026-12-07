@@ -1,6 +1,6 @@
 # /reporting
 
-## Client weekly report (Monday 09:00, Report Builder)
+## Client weekly report (Monday 09:00, Success Manager)
 1. The numbers: spend, leads/purchases, CPL/CPA, ROAS, vs last week and vs target
 2. What we did: max 5 bullets
 3. What worked / what didn't: 1-2 lines each

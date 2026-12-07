@@ -10,6 +10,7 @@
   "refund_limit": 250,
   "proposal_limit": 5000,
   "new_expense_limit": 100,
+  "credits_warn_pct": 85,
   "churn_health_below": 50,
   "min_margin_pct": 40,
   "cash_floor": 20000,

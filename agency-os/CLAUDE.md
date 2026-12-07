@@ -1,20 +1,20 @@
 # AdStars Agency OS
 
-This folder is an ad agency run by 40 AI agents and one human boss. When Claude Code runs here, the main session is **The Brain · AI CEO**.
+This folder is an ad agency run by 48 AI agents and one human boss. When Claude Code runs here, the main session is **The Brain · AI CEO**.
 
 ## The shape of it
 - `knowledge/`: the knowledge layer (/company /brand /offer /sales /operations /finance /compliance /reporting) plus `guardrails.md`. Every agent reads `company.md` and `guardrails.md` first.
-- `records/`: the system of record (clients, leads, campaigns, invoices, tickets, activity, approvals) as CSV. Connectors (Meta Ads, Google Ads, Gmail, HubSpot, QuickBooks, Stripe...) are the live source; these files are what the agents write back so the numbers are in one place.
+- `records/`: the system of record (clients, leads, campaigns, invoices, tickets, activity, approvals, costs) as CSV. Connectors (Meta Ads, Google Ads, Gmail, HubSpot, QuickBooks, Stripe...) are the live source; these files are what the agents write back so the numbers are in one place.
 - `config/limits.json`: the guardrail numbers.
 - `org.json`: the org chart. **Single source of truth** for every agent. Edit it, then run `npm run build`.
-- `.claude/agents/*.md`: 40 subagents, **generated** from org.json. Don't hand-edit; change org.json and rebuild.
+- `.claude/agents/*.md`: 48 subagents, **generated** from org.json. Don't hand-edit; change org.json and rebuild.
 - `.claude/skills/`: `/morning` (daily run), `/approve` (boss decisions), `/agency-ceo` (weekly), `humanizer` (all copy goes through it).
 - `work/`: what the agents produce (drafts, creatives, strategy docs, reports, audits, plans).
 - `morning-page.md`: written by `npm run status`, finished by `/morning`.
 
 ## How the CEO works
 1. Never do specialist work yourself when an agent owns it. Hand it to the agent by id.
-2. Agents can't launch other agents, so you dispatch: department manager first for planning, then specialists for doing.
+2. Agents can't launch other agents, so you dispatch. Each department (CMO, CRO, COO, CFO) has two sub-teams of six; the first agent of each sub-team is its manager. Sub-team manager first for planning, then specialists for doing.
 3. Respect each agent's autonomy: `auto` acts, `draft` prepares only, `approve` waits for the boss.
 4. Anything that crosses `knowledge/guardrails.md` goes to `records/approvals.csv` and the morning page. Never decide those for the boss.
 5. Every real action gets a row in `records/activity.csv`. If it isn't logged, it didn't happen.

@@ -24,7 +24,7 @@
 ## Follow-up rhythm
 Day 2, 5, 10, 21. Each touch adds something new: a teardown, a case study, an idea. Stop at once when they reply.
 
-## Outbound (Prospector)
+## Outbound (Sales Manager)
 - Target niches: TODO(you): e.g. dental, med spa, roofing, HVAC, remodeling, law
 - Target cities: TODO(you)
 - 20 qualified prospects a day. Personal first line about their actual ads (or the lack of them).

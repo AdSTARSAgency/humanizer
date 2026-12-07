@@ -24,7 +24,16 @@ Read `knowledge/company.md` (quarter goals), `knowledge/offer.md` and `knowledge
 - AI CMO: 3 before/after reels published (activity `post_published`)
 
 ## 4. Brief the managers
-Launch the four department managers in parallel: `content-manager` (AI CMO), `sales-manager` (AI CRO), `delivery-manager` (AI COO), `billing-manager` (AI CFO). Give each their department's targets and ask for a task list: agent id, task, due day. They write it into their department file under `work/` and hand back.
+Each department has two sub-teams of six, and each sub-team has a manager. Launch the eight managers in parallel:
+
+| Dept | Sub-team managers |
+|---|---|
+| AI CMO | `content-manager` (Content & Brand), `growth-manager` (Ads & Growth) |
+| AI CRO | `sales-manager` (Sales & Outreach), `success-manager` (Client Success) |
+| AI COO | `operations-manager` (Delivery & Operations), `support-manager` (Client Support) |
+| AI CFO | `billing-manager` (Billing & Collections), `finance-manager` (Finance & Analytics) |
+
+Give each their department's targets and ask for a task list for their team: agent id, task, due day. They write it into their department file under `work/` and hand back.
 
 ## 5. Write the week page
 Create `work/week-<ISO year>-W<week>.md`:
