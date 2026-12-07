@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AdStars Growth Map</title>
+<meta name="claude:search" content="An interactive growth map workspace that lays out a business's whole marketing and revenue engine as a star chart of 8 pillars and 32 systems. You set a status, owner, goal, process, tools and links for each system, watch a health score update, and copy the whole map as context for an AI assistant. It includes an AI prompt library, a marketing software library and a setup guide, like an operations playbook or business systems template.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool for owners: calm, precise, a little bit of night-sky wonder
+   IDEA a printed star chart: the business's growth engine as 8 constellations, each system a star that brightens as it is documented
+   PICTURE the live sky map, top left, stars sized and lit by status; click a star to edit that system beside it
+   COLOUR fixed deep violet-ink sky, white stars, coral #ff6b4a for optimized and selection, lilac #b7a6ff for drafts; page white / night
+   TYPE Sora 700 for titles and figures + Inter for text
+   LAYOUT laptop: title row with score, then sky 3/5 + editor 2/5; below, pillar rows, AI, tools, setup, backup. phone: title, sky, editor stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120e1c);--ink:light-dark(#17131f,#efeaf5);--mute:light-dark(#5d566a,#a9a1b8);--line:light-dark(#e4e0ea,#2c2540);--panel:light-dark(#f6f4f9,#1a1528);--sky:#1a1430;--coral:#ff6b4a;--coral-ink:light-dark(#c8401f,#ff8a6e);--lilac:#b7a6ff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(28px,4vw,40px);text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:8px}
+h3{font-size:18px}
+p{margin:0 0 12px}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:68ch}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--bg);border-radius:10px;min-height:44px;padding:8px 14px;font-weight:600}
+button:hover{border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,circle:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.btn-main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn-main:hover{background:var(--coral);border-color:var(--coral);color:#fff}
+input,select,textarea{width:100%;font-size:16px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px}
+textarea{min-height:84px;resize:vertical}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end;padding-bottom:16px}
+.biz{display:flex;gap:10px;align-items:center;margin-top:12px;max-width:440px}
+.biz label{margin:0;white-space:nowrap}
+.score{display:flex;gap:24px;align-items:end}
+.fig-n{font-family:Sora,sans-serif;font-weight:700;font-size:clamp(40px,6vw,64px);line-height:1;font-variant-numeric:tabular-nums}
+.fig-l{font-size:14px;color:var(--mute)}
+.counts{display:grid;grid-template-columns:auto auto;gap:2px 10px;font-size:14px;color:var(--mute)}
+.counts b{color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.nav{display:flex;gap:6px;overflow-x:auto;padding-block:10px;border-block:1px solid var(--line)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding:8px 12px;border-radius:999px}
+.nav a:hover{background:var(--panel)}
+.main{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;margin-top:20px}
+.skybox{background:var(--sky);border-radius:18px;position:relative;min-height:560px;overflow:hidden}
+.skybox svg{position:absolute;inset:0;width:100%;height:100%}
+.skybox svg text{font:600 13px Inter,sans-serif;fill:#e9e4ff;paint-order:stroke;stroke:var(--sky);stroke-width:4px}
+.skybox svg .big{font:700 22px Sora,sans-serif;fill:#fff}
+.skybox circle.st{cursor:pointer}
+.legend{position:absolute;left:14px;bottom:12px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#d9d2f5}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.ed{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.ed .crumb{font-size:14px;color:var(--mute);margin-bottom:4px}
+.ed .desc{color:var(--mute);font-size:15px;margin-top:6px}
+.ed .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
+.qs{margin:12px 0 0;padding-left:18px;font-size:14px;color:var(--mute)}
+.kpi{font-size:14px;margin-top:8px}
+.ed-foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.saved{font-size:13px;color:var(--mute)}
+.pillars{display:grid;gap:2px;margin-top:16px}
+.pr{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3.5em;gap:8px 16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.pr .nm{font-weight:600}
+.pr .pc{font-family:Sora,sans-serif;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:36px;padding:6px 10px;font-size:13px;font-weight:500;border-radius:999px;display:inline-flex;align-items:center;gap:6px}
+.chip .d{width:9px;height:9px;border-radius:50%;flex:none}
+.chip.on{border-color:var(--coral);box-shadow:0 0 0 1px var(--coral)}
+.meter{height:6px;background:var(--line);border-radius:3px;grid-column:2;margin-top:-2px}
+.meter i{display:block;height:100%;border-radius:3px;background:var(--coral)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:16px}
+.tile{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}
+.ctx{width:100%;min-height:260px;font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--panel)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.tog{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:500;margin:0}
+.tog input{width:20px;height:20px}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px;margin-top:12px}
+.pcard{display:flex;flex-direction:column;gap:8px}
+.pcard .tag{font-size:13px;color:var(--coral-ink);font-weight:600}
+.pcard p{font-size:14px;color:var(--mute);flex:1;margin:0}
+.pcard button{align-self:start;min-height:40px}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px;margin-top:12px}
+.tools ul{list-style:none;padding:0;margin:8px 0 0;font-size:14px}
+.tools li{padding:5px 0;border-top:1px solid var(--line)}
+.tools li b{font-weight:600}
+.steps{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:0}
+.steps li{display:grid;grid-template-columns:3em minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.steps .n{font-family:Sora,sans-serif;font-weight:700;font-size:28px;line-height:1;color:var(--coral-ink)}
+.note{font-size:13px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}.tw{animation:none!important}}
+@keyframes tw{50%{opacity:.35}}
+.tw{animation:tw 3.2s ease-in-out infinite}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.skybox{min-height:440px}}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}.pr{grid-template-columns:minmax(0,1fr) 3em}.pr .chips{grid-column:1/-1}.meter{grid-column:1/-1}}
+@media(max-width:600px){.top{grid-template-columns:minmax(0,1fr)}.skybox{min-height:0;aspect-ratio:4/5}.ed .row2{grid-template-columns:minmax(0,1fr)}.biz{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:0">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>AdStars Growth Map <span style="display:block;font-size:.55em;font-weight:600;color:var(--mute);margin-top:6px">Executive Edition</span></h1>
+    <div class="biz"><label for="bizname">Business</label><input id="bizname" placeholder="Your business name"></div>
+   </div>
+   <div class="score">
+    <div><div class="fig-n" id="scoreN">0</div><div class="fig-l">Growth map health / 100</div></div>
+    <div class="counts" id="counts"></div>
+   </div>
+  </div>
+  <nav class="nav" aria-label="Sections"><a href="#map">Map</a><a href="#pillars">Pillars</a><a href="#ai">AI context</a><a href="#prompts">Prompt library</a><a href="#tools">Software library</a><a href="#setup">Setup guide</a><a href="#backup">Backup</a></nav>
+  <p class="note" id="sampleNote" style="margin-top:10px">Loaded with a sample business so you can see it working. Clear it in Backup when you're ready to map your own.</p>
+ </div>
+</header>
+
+<section class="band" id="map" style="padding-top:8px">
+ <div class="wrap main">
+  <div class="skybox" id="sky" role="group" aria-label="Star chart of the growth engine. Each star is a system; brighter means better documented.">
+   <svg id="skysvg"></svg>
+   <div class="legend"><span><i style="background:#4a4170"></i>Not mapped</span><span><i style="background:var(--lilac)"></i>Draft</span><span><i style="background:#fff"></i>Documented</span><span><i style="background:var(--coral)"></i>Optimized</span></div>
+  </div>
+  <form class="ed" id="ed" autocomplete="off">
+   <div class="crumb" id="edCrumb"></div>
+   <h3 id="edTitle"></h3>
+   <p class="desc" id="edDesc"></p>
+   <div class="row2">
+    <div><label for="f-status">Status</label><select id="f-status"><option value="0">Not mapped</option><option value="1">Draft</option><option value="2">Documented</option><option value="3">Optimized</option></select></div>
+    <div><label for="f-owner">Owner</label><input id="f-owner" placeholder="Who runs this?"></div>
+   </div>
+   <label for="f-goal">Goal and target KPI</label><input id="f-goal" placeholder="e.g. Cost per lead under $40">
+   <p class="kpi"><b>KPIs to watch:</b> <span id="edKpi"></span></p>
+   <label for="f-process">How it works today</label><textarea id="f-process" placeholder="The steps, in order. Who does what, and when."></textarea>
+   <label for="f-tools">Software used</label><input id="f-tools" placeholder="Comma separated, e.g. Meta Ads Manager, Canva">
+   <label for="f-links">Links to docs, dashboards and accounts</label><textarea id="f-links" style="min-height:64px" placeholder="One per line: name | https://..."></textarea>
+   <label for="f-gaps">Gaps and next actions</label><textarea id="f-gaps" style="min-height:64px" placeholder="What's missing or broken?"></textarea>
+   <details style="margin-top:12px"><summary style="cursor:pointer;font-size:14px;font-weight:600">Questions to answer for this system</summary><ul class="qs" id="edQs"></ul></details>
+   <div class="ed-foot"><button type="button" id="prevB">Previous</button><button type="button" class="btn-main" id="nextB">Next system</button><button type="button" id="clearSys">Clear system</button><span class="saved" id="saved">Saved in this browser</span></div>
+  </form>
+ </div>
+</section>
+
+<section class="band" id="pillars" style="background:var(--panel)">
+ <div class="wrap">
+  <h2>Eight pillars, thirty-two systems</h2>
+  <p class="lede">Each pillar is a constellation in the map. Its score rises as its systems move from draft to documented to optimized. Pick any system to edit it.</p>
+  <div class="pillars" id="plist"></div>
+ </div>
+</section>
+
+<section class="band" id="ai">
+ <div class="wrap">
+  <h2>Give your AI assistant the whole picture</h2>
+  <p class="lede">Copy your map as one structured brief and paste it into ChatGPT, Claude or Gemini. The assistant then answers with your goals, systems, owners and tools in view, not generic advice.</p>
+  <div class="two">
+   <div>
+    <div class="bar"><button class="btn-main" id="copyCtx">Copy AI context</button><span class="note" id="ctxSize"></span></div>
+    <textarea class="ctx" id="ctx" readonly aria-label="AI context preview"></textarea>
+   </div>
+   <div class="tile">
+    <h3>How to use it</h3>
+    <ol style="padding-left:18px;margin:10px 0 0;font-size:15px">
+     <li>Copy the context and paste it as the first message in a new chat, or save it in a Project / Custom GPT as knowledge.</li>
+     <li>Run a prompt from the library below. With "Include my map" on, each prompt carries the context with it.</li>
+     <li>Paste the assistant's best ideas into the matching system's "Gaps and next actions".</li>
+     <li>Re-copy after each monthly review so the AI always has the current map.</li>
+    </ol>
+    <p class="note" style="margin-top:12px">Only systems you have filled in are included. Nothing leaves this page until you paste it somewhere.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="prompts" style="background:var(--panel)">
+ <div class="wrap">
+  <h2>Prompt library</h2>
+  <p class="lede">Twenty prompts, one or more per pillar plus whole-business reviews.</p>
+  <div class="bar"><label class="tog" for="withCtx"><input type="checkbox" id="withCtx" checked>Include my map with each prompt</label><select id="pfilter" style="width:auto;min-width:220px" aria-label="Filter prompts by pillar"></select></div>
+  <div class="plist" id="plib"></div>
+ </div>
+</section>
+
+<section class="band" id="tools">
+ <div class="wrap">
+  <h2>Software library</h2>
+  <p class="lede">Common tools by job, for filling in "Software used" and for spotting gaps or overlaps in your stack. It's a starting list and doesn't endorse any tool.</p>
+  <div class="tools" id="tlib"></div>
+ </div>
+</section>
+
+<section class="band" id="setup" style="background:var(--panel)">
+ <div class="wrap">
+  <h2>Set it up in one afternoon</h2>
+  <ol class="steps" id="steps"></ol>
+ </div>
+</section>
+
+<section class="band" id="backup">
+ <div class="wrap">
+  <h2>Backup and share</h2>
+  <p class="lede">Your map is saved in this browser only. Copy the backup to keep it safe or to hand it to a teammate, who can paste it into their copy.</p>
+  <div class="two">
+   <div class="tile">
+    <h3>Export</h3>
+    <div class="bar"><button id="copyJson">Copy backup</button></div>
+    <h3 style="margin-top:12px">Start fresh</h3>
+    <div class="bar"><button id="clearAll">Clear all systems</button><button id="loadSample">Reload sample</button></div>
+    <p class="note" id="confirmNote"></p>
+   </div>
+   <div class="tile">
+    <h3>Import</h3>
+    <label for="imp">Paste a backup</label>
+    <textarea id="imp" placeholder='{"biz":"...","sys":{...}}'></textarea>
+    <div class="bar"><button class="btn-main" id="doImp">Load backup</button><span class="note" id="impMsg"></span></div>
+   </div>
+  </div>
+  <p class="note" style="margin-top:24px">AdStars Growth Map, Executive Edition. Built by AdStars Agency.</p>
+ </div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const P=[
+{id:'brand',n:'Brand & Positioning',s:'Brand',sys:[
+['icp','Ideal customer profile','Who you serve best, what they want, and what stops them buying.','Revenue by segment, close rate by segment, average order value',['Who are your three best customers and what do they share?','What pain makes them start searching?','Which objections come up before they buy?']],
+['msg','Positioning & messaging','The one-line promise and the proof behind it.','Ad CTR, landing page conversion rate, branded search volume',['What do you do better than the alternatives?','What words do customers use to describe the result?','Which three proof points back your promise?']],
+['ident','Brand identity & assets','Logo, colours, fonts, tone of voice and where the files live.','Asset reuse, time to produce new creative',['Where are the master brand files?','Who approves new creative?','Is there a written tone-of-voice guide?']],
+['comp','Competitor watch','Who you lose deals to and what they are running.','Win rate vs. named competitors, share of voice',['Who are your top five competitors?','What ads are they running right now?','Where do they beat you on price or offer?']]]},
+{id:'offer',n:'Offer & Pricing',s:'Offer',sys:[
+['core','Core offer','The main thing you sell, what is included and the result it delivers.','Gross margin, conversion rate, refund rate',['What exactly is included?','What result does a customer get, and by when?','Why buy now rather than later?']],
+['price','Pricing & packaging','Tiers, bundles, payment terms and discount rules.','Average order value, discount rate, take rate per tier',['How did you set your prices?','Who may give discounts, and how much?','Which tier sells most, and why?']],
+['entry','Lead magnets & entry offers','Free or low-cost first steps that start the relationship.','Opt-in rate, entry-to-core conversion rate',['What do you give away to start a conversation?','How many entry buyers upgrade?','Which magnet brings the best leads?']],
+['risk','Guarantees & risk reversal','Guarantees, trials and policies that make saying yes easy.','Conversion lift, claim rate',['What do you promise if it does not work?','How often is it claimed?','Is it stated on every page and ad?']]]},
+{id:'paid',n:'Paid Advertising',s:'Paid ads',sys:[
+['chan','Channel strategy & budget','Which platforms get money, how much, and why.','Spend by channel, blended CAC, ROAS / MER',['What is the monthly budget per channel?','Who can change budgets?','What rule moves money between channels?']],
+['camp','Campaign structure','How campaigns, ad sets and naming are organised.','Cost per result by campaign, frequency, CPM',['What naming convention do you use?','Which objective does each campaign use?','How often is the account restructured?']],
+['crea','Creative production & testing','How new ads are briefed, made, tested and retired.','Hook rate, thumb-stop rate, creative win rate, ads launched per month',['Who writes briefs and who produces?','How many new ads launch each month?','What decides a winner?']],
+['aud','Audiences & retargeting','Prospecting audiences, exclusions, lookalikes and retargeting windows.','CPA by audience, retargeting share of conversions',['Which audiences are live?','Are customers excluded from prospecting?','What retargeting windows do you run?']]]},
+{id:'org',n:'Organic & Content',s:'Organic',sys:[
+['cal','Content calendar','What gets published, where and on what schedule.','Posts per week, reach, saves and shares',['Who plans the calendar?','Which content pillars do you post on?','Where are drafts approved?']],
+['soc','Social media management','Posting, community replies and DMs.','Follower growth, reply time, DM-to-lead rate',['Who answers comments and DMs?','What is the reply-time target?','How are DMs turned into leads?']],
+['seo','SEO & search presence','Website rankings, Google Business Profile and local listings.','Organic sessions, map-pack rank, calls from profile',['Which keywords matter most?','Who updates the Google Business Profile?','How often is new site content published?']],
+['rev','Reviews & reputation','Asking for, replying to and showcasing reviews.','Review count, average rating, review velocity',['When and how do you ask for reviews?','Who replies to negative reviews?','Where are reviews used in ads?']]]},
+{id:'fun',n:'Funnels & Conversion',s:'Funnels',sys:[
+['lp','Landing pages','The pages ads and posts send people to.','Conversion rate, bounce rate, load time',['Which pages receive paid traffic?','Does each ad match its page message?','How fast do they load on mobile?']],
+['cap','Lead capture & forms','Forms, booking widgets, chat and calls that collect leads.','Form completion rate, cost per lead, lead quality score',['Which fields are required?','Where do leads land after submitting?','How is junk filtered out?']],
+['nur','Email & SMS nurture','Automated follow-up that warms leads until they buy.','Open and click rate, nurture-to-sale rate, unsubscribe rate',['What sequences run today?','What triggers each sequence?','When was the copy last updated?']],
+['cro','Conversion rate testing','How pages, offers and forms are tested and improved.','Tests per month, uplift per test',['What was the last test you ran?','Who decides what to test next?','Where are results recorded?']]]},
+{id:'sales',n:'Sales & Lead Handling',s:'Sales',sys:[
+['spd','Speed to lead','How fast a new lead hears back, and from whom.','Median first-response time, contact rate',['Who gets notified of a new lead?','What happens after hours?','What is your response-time target?']],
+['scr','Sales process & scripts','The steps from first call to decision, with scripts.','Call-to-close rate, show rate, sales cycle length',['What are the stages of a sale?','Is there a written call script?','How are calls reviewed or coached?']],
+['crm','CRM & pipeline','Where leads and deals are tracked and how stages are defined.','Pipeline value, stage conversion rates, stale deals',['Which CRM do you use?','What defines each stage?','Who keeps the data clean?']],
+['close','Proposals & closing','Quotes, proposals, contracts and payment collection.','Proposal acceptance rate, time to sign, days to payment',['Is there a proposal template?','How do you follow up an unsigned proposal?','How do customers pay?']]]},
+{id:'ret',n:'Retention & Lifetime Value',s:'Retention',sys:[
+['onb','Onboarding experience','The first days after purchase that set up a happy customer.','Time to first result, early churn, refund rate',['What happens in the first 48 hours?','Who owns onboarding?','How do you know onboarding worked?']],
+['ups','Repeat purchase & upsell','Offers that bring customers back or move them up.','Repeat purchase rate, LTV, upsell take rate',['What is the natural next purchase?','When is it offered, and by whom?','What share of revenue is from existing customers?']],
+['ref','Referrals & loyalty','Systems that turn customers into promoters.','Referral rate, referred-customer CAC, NPS',['Do you ask for referrals, and when?','Is there a reward?','How are referrals tracked?']],
+['win','Win-back','Bringing lapsed customers and cold leads back.','Reactivation rate, revenue from win-back',['Who counts as lapsed?','What offer brings them back?','How often do you run win-back campaigns?']]]},
+{id:'data',n:'Data, Tracking & Attribution',s:'Data',sys:[
+['trk','Tracking setup','Pixels, conversions API, GA4 events and UTMs.','Event match quality, tracked vs. CRM conversions gap',['Which conversion events fire, and where?','Is server-side tracking live?','Is there a UTM naming rule?']],
+['dash','KPI dashboard','The single place the key numbers are reported.','Dashboard freshness, number of KPIs tracked',['Where is the dashboard?','Who looks at it, and how often?','Which five numbers matter most?']],
+['attr','Attribution & reporting','How sales are credited to channels and campaigns.','CAC by channel, MER, platform-reported vs. actual revenue',['Which attribution model do you trust?','How do you reconcile ad platforms with real sales?','Who writes the monthly report?']],
+['rhy','Review cadence','The meetings where numbers turn into decisions.','Decisions logged per review, budget changes made',['When do you review performance?','Who attends?','Where are decisions recorded?']]]}];
+const ST=['Not mapped','Draft','Documented','Optimized'];
+const SC=['#4a4170','#b7a6ff','#ffffff','#ff6b4a'];
+const ALL=[];P.forEach((p,pi)=>p.sys.forEach((s,si)=>ALL.push({pi,si,p,id:s[0],n:s[1],d:s[2],k:s[3],q:s[4]})));
+const SAMPLE={biz:'Northside Physio (sample)',sel:'chan',sys:{
+icp:{s:2,o:'Dana, owner',g:'70% of new patients from the 25–55 active segment',p:'Two segments: weekend athletes with sports injuries, and desk workers with back and neck pain. Athletes book faster; desk workers have higher lifetime value.',t:'Google Forms, HubSpot',l:'Patient survey results | https://example.com/survey\nSegment revenue sheet | https://example.com/segments',x:'Interview 5 recent desk-worker patients about what made them book.'},
+msg:{s:1,o:'Dana, owner',g:'Landing page conversion above 12%',p:'Promise: "Back to full movement in 6 sessions or less." Proof: 4.9 rating, sports club partnerships.',t:'Canva',l:'',x:'Promise is not on the ads yet. Test against a pain-led headline.'},
+ident:{s:2,o:'Sam, marketing',g:'',p:'Logo, colours and fonts in one Drive folder. Tone: friendly, plain, no jargon.',t:'Canva, Google Drive',l:'Brand kit | https://example.com/brand',x:''},
+comp:{s:0},
+core:{s:3,o:'Dana, owner',g:'Gross margin 62%',p:'Initial assessment plus a 6-session recovery plan, home exercise videos and progress check at week 3.',t:'Cliniko',l:'',x:''},
+price:{s:2,o:'Dana, owner',g:'Average order value $540',p:'Single session $95, 6-session plan $495, 10-session plan $790. Only Dana can discount.',t:'Cliniko, Stripe',l:'',x:''},
+entry:{s:1,o:'Sam, marketing',g:'25% of free checks book a plan',p:'Free 15-minute injury check, booked online.',t:'Cliniko',l:'',x:'No follow-up for people who do the free check and do not book.'},
+risk:{s:0},
+chan:{s:2,o:'AdStars (agency)',g:'Blended CAC under $120, MER above 4',p:'$6,000/month: 65% Meta, 30% Google Search, 5% testing. Budgets reviewed every Monday; shifts above 20% need owner approval.',t:'Meta Ads Manager, Google Ads',l:'Meta ad account | https://example.com/meta\nGoogle Ads account | https://example.com/gads',x:'Test YouTube in-feed for the desk-worker segment next quarter.'},
+camp:{s:3,o:'AdStars (agency)',g:'Cost per booking under $45',p:'Meta: one prospecting campaign (broad + interests), one retargeting. Google: brand, physio-near-me, injury terms. Naming: CHANNEL_GOAL_AUDIENCE_DATE.',t:'Meta Ads Manager, Google Ads',l:'',x:''},
+crea:{s:1,o:'AdStars (agency)',g:'8 new ads per month, 1 winner',p:'Briefs written monthly; physio filmed on phone; edited in CapCut.',t:'CapCut, Canva',l:'',x:'No written rule for what counts as a winner. Add hook-rate threshold.'},
+aud:{s:2,o:'AdStars (agency)',g:'',p:'Patients excluded via weekly CRM upload. Retargeting 30-day site visitors and video viewers.',t:'Meta Ads Manager',l:'',x:''},
+cal:{s:1,o:'Sam, marketing',g:'3 posts per week',p:'Exercise tips Monday, patient story Wednesday, team Friday.',t:'Meta Business Suite',l:'',x:''},
+soc:{s:0},seo:{s:1,o:'Sam, marketing',g:'Top 3 in map pack for "physio near me"',p:'Google Business Profile updated monthly.',t:'Google Business Profile',l:'',x:'No service pages for back pain or sports injury.'},
+rev:{s:2,o:'Front desk',g:'10 new reviews per month',p:'SMS review request sent after session 3.',t:'Cliniko, Google Business Profile',l:'',x:''},
+lp:{s:2,o:'AdStars (agency)',g:'Conversion rate above 12%',p:'One page per segment. Page speed 2.1s on mobile.',t:'Webflow',l:'Athlete page | https://example.com/athletes',x:''},
+cap:{s:3,o:'AdStars (agency)',g:'Cost per lead under $35',p:'Booking widget for free check; call button on mobile. Leads sent to HubSpot.',t:'Cliniko, HubSpot, Zapier',l:'',x:''},
+nur:{s:1,o:'Sam, marketing',g:'',p:'Welcome email only.',t:'Mailchimp',l:'',x:'Build 5-email sequence for free-check no-shows.'},
+cro:{s:0},
+spd:{s:2,o:'Front desk',g:'Reply within 5 minutes in opening hours',p:'New lead SMS to front desk phone. After hours: auto-text with booking link.',t:'HubSpot, Twilio',l:'',x:''},
+scr:{s:1,o:'Dana, owner',g:'Free check to plan 45%',p:'Assessment, explain diagnosis, show plan, book first session before leaving.',t:'',l:'',x:'Write the script down.'},
+crm:{s:2,o:'Front desk',g:'',p:'Stages: New, Contacted, Free check booked, Plan sold, Lost.',t:'HubSpot',l:'',x:''},
+close:{s:0},
+onb:{s:1,o:'Physio team',g:'',p:'Exercise video link sent after session 1.',t:'Cliniko',l:'',x:''},
+ups:{s:0},ref:{s:1,o:'Front desk',g:'',p:'Ask at final session.',t:'',l:'',x:'No reward or tracking.'},win:{s:0},
+trk:{s:2,o:'AdStars (agency)',g:'Event match quality above 7',p:'Meta pixel + conversions API via Zapier; GA4 booking event; UTM rule: source_medium_campaign.',t:'GA4, Meta Events Manager, Zapier',l:'',x:''},
+dash:{s:1,o:'AdStars (agency)',g:'',p:'Weekly Looker Studio report.',t:'Looker Studio',l:'Weekly dashboard | https://example.com/dash',x:'Add booked revenue from Cliniko.'},
+attr:{s:0},rhy:{s:2,o:'Dana + AdStars',g:'',p:'Monday 30-minute call; monthly strategy review.',t:'Google Meet',l:'',x:''}}};
+const PR=[
+['brand','Sharpen my positioning','Write three positioning statements for my business, each for a different segment in my ideal customer profile. For each, give a headline, a one-line promise and three proof points taken from my map. Then tell me which one to test first and why.'],
+['brand','Competitor ad teardown','I will paste ads from my competitors after this message. Compare their hooks, offers and calls to action with my positioning and offer. List three gaps I can exploit and three things they do better.'],
+['offer','Stress-test my offer','Act as a sceptical buyer in my ideal customer profile. List every reason you would not buy my core offer at its current price. Then rewrite the offer, including guarantee and bonuses, to answer each objection.'],
+['offer','Build a value ladder','Using my offers and prices, design a ladder from free lead magnet to highest-value product. Show the price, purpose and conversion step for each rung and flag the missing rungs.'],
+['paid','Ad account audit plan','Review my paid advertising systems and list the 10 checks you would run in my ad accounts this week, in priority order, with what a good and a bad result looks like for each.'],
+['paid','20 new ad angles','Give me 20 ad angles for my top segment: 5 pain-led, 5 outcome-led, 5 proof-led, 5 contrarian. For each, write the first line of the hook and suggest a visual.'],
+['paid','Budget allocation check','Given my channel budgets, KPIs and goals, recommend how to split next month\'s budget, what to test with 10% of it, and the stop-loss rule for each channel.'],
+['org','30-day content calendar','Create a 30-day content calendar for my main social platform using my content pillars and segments. Include format, hook and call to action for each post.'],
+['org','Review engine','Design a system that doubles my monthly review count: when to ask, the exact SMS and email wording, and how to use reviews in ads and on landing pages.'],
+['fun','Landing page teardown','I will paste the text of my landing page after this message. Score it against my positioning and offer, then rewrite the headline, subhead, first screen and call to action.'],
+['fun','Nurture sequence','Write a five-email and three-SMS nurture sequence for leads who opt in but do not buy. Use my offer, guarantee and objections. Give send timing for each message.'],
+['sales','Speed-to-lead playbook','Design a speed-to-lead process for my business, including after-hours handling, the first text and call scripts, and how many follow-up attempts over what period.'],
+['sales','Objection handling script','List the ten most likely objections for my offer and write a short, honest reply to each that a non-salesperson on my team could use.'],
+['ret','Upsell and referral map','Map the moments in my customer journey where an upsell or referral request fits naturally. For each, give the offer, the wording and the KPI to track.'],
+['ret','Win-back campaign','Design a win-back campaign for customers who have not bought in 6 months: segments, offer, three messages and a success target.'],
+['data','KPI dashboard spec','Specify a one-page KPI dashboard for my business: the 8 numbers to show, their source, how often each updates, and the target from my map.'],
+['data','Tracking gap check','From my tracking setup, list what could make ad platforms over- or under-report conversions, and the fix for each, in priority order.'],
+['all','Find my bottleneck','Look across all eight pillars of my growth map. Identify the single biggest bottleneck to revenue growth, explain your reasoning, and give me a 30-day plan to fix it.'],
+['all','Automation opportunities','List every task in my map that could be automated with my current software or a common tool like Zapier or Make. Estimate hours saved per month for each.'],
+['all','90-day growth plan','Using my growth map, build a 90-day plan: three priorities, the systems they touch, weekly milestones, owners from my map and the KPI that proves success.']];
+const TL=[
+['Ad platforms',[['Meta Ads Manager','Facebook and Instagram ads'],['Google Ads','Search, YouTube, Performance Max'],['TikTok Ads Manager','Short-video ads'],['LinkedIn Campaign Manager','B2B targeting'],['Microsoft Advertising','Bing search ads']]],
+['Creative',[['Canva','Static ads and social posts'],['CapCut','Short-form video editing'],['Figma','Design and landing page mock-ups'],['Adobe Express','Quick branded assets']]],
+['Pages & funnels',[['Webflow','Marketing websites'],['WordPress','Website and blog'],['Shopify','E-commerce store'],['Unbounce','Landing pages with A/B tests'],['ClickFunnels','Sales funnels']]],
+['CRM & sales',[['HubSpot','CRM, pipeline, email'],['GoHighLevel','CRM and automations for local business'],['Pipedrive','Sales pipeline'],['Calendly','Booking calls'],['PandaDoc','Proposals and e-signature']]],
+['Email & SMS',[['Klaviyo','E-commerce email and SMS'],['Mailchimp','Email newsletters'],['ActiveCampaign','Email automation'],['Twilio','SMS and call routing']]],
+['Tracking & analytics',[['Google Analytics 4','Website analytics'],['Google Tag Manager','Tag and event setup'],['Looker Studio','Dashboards'],['Hotjar','Heatmaps and recordings'],['Triple Whale','E-commerce attribution']]],
+['Organic & reputation',[['Google Business Profile','Local search and reviews'],['Meta Business Suite','Post scheduling'],['Semrush','SEO research'],['Trustpilot','Review collection']]],
+['Automation & AI',[['Zapier','Connect apps without code'],['Make','Visual automations'],['ChatGPT','AI assistant'],['Claude','AI assistant'],['Gemini','AI assistant']]]];
+const STEPS=[
+['Name the business and pick owners','Type your business name at the top. Decide who owns each pillar: a person, a role, or your agency.'],
+['Rate every star honestly','Click each star and set its status. Not mapped means nobody could explain it. Draft means it exists in someone\'s head. Documented means it is written down. Optimized means it is measured and improving.'],
+['Fill in the systems that matter most','Start with the pillars closest to revenue: Paid Advertising, Funnels and Sales. Answer the questions under each system in plain words.'],
+['Link the real thing','Paste links to the ad accounts, dashboards, Drive folders and SOPs each system uses, so the map is the front door to everything.'],
+['Bring in your AI assistant','Copy the AI context, paste it into your assistant, and run "Find my bottleneck" first. Put the actions it suggests into each system\'s gaps.'],
+['Review it monthly','Add the map to your monthly review. Raise statuses as systems improve, re-copy the AI context, and share a backup with your team.']];
+const KEY='adstars-growth-map-v1';
+const clone=o=>JSON.parse(JSON.stringify(o));
+let S=null;
+try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
+const hot=window.claude&&window.claude.hot;
+if(!S&&hot&&hot.data&&hot.data.sys)S=hot.data;
+if(!S||!S.sys)S=clone(SAMPLE);
+const $=id=>document.getElementById(id);
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sysOf=id=>S.sys[id]||(S.sys[id]={s:0});
+const st=id=>+(sysOf(id).s||0);
+let saveT=0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));$('saved').textContent='Saved in this browser'}catch(e){$('saved').textContent='Could not save in this browser. Copy a backup.'}};
+if(hot&&hot.snapshot)hot.snapshot(()=>S);
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),1800)};
+const copy=(txt,msg)=>{try{navigator.clipboard.writeText(txt).then(()=>toast(msg),()=>toast('Copy blocked: select the text and copy it'))}catch(e){toast('Copy blocked: select the text and copy it')}};
+const pScore=p=>Math.round(p.sys.reduce((a,s)=>a+st(s[0]),0)/(p.sys.length*3)*100);
+const total=()=>Math.round(ALL.reduce((a,s)=>a+st(s.id),0)/(ALL.length*3)*100);
+
+const sky=$('sky'),svg=$('skysvg');
+const MID={brand:'Brand',offer:'Offer & pricing',paid:'Paid ads',org:'Organic',fun:'Funnels',sales:'Sales',ret:'Retention',data:'Data & tracking'};
+const draw=()=>{
+ const W=sky.clientWidth,H=sky.clientHeight,narrow=W<560;
+ const cx=W/2,cy=H/2-14;
+ let Rx,Ry;
+ if(narrow){Rx=(W/2-16)/1.3;Ry=Math.min(H/2-50,Rx*1.25)/1.0}
+ else{Rx=Math.min((H/2-60)/1.28,(W/2-150)/1.28);Ry=Rx}
+ const r2=Math.min(Rx,Ry)*.3;
+ let lines='',stars='',labels='',bg='';
+ let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+ for(let i=0;i<70;i++)bg+=`<circle cx="${(rnd()*W).toFixed(1)}" cy="${(rnd()*H).toFixed(1)}" r="${(rnd()*1.1+.3).toFixed(2)}" fill="#fff" opacity="${(rnd()*.35+.1).toFixed(2)}"${i%9==0?' class="tw"':''}/>`;
+ P.forEach((p,i)=>{
+  const a=(-90+i*45)*Math.PI/180,c=Math.cos(a),sn=Math.sin(a),px=cx+Rx*c,py=cy+Ry*sn,ps=pScore(p);
+  lines+=`<line x1="${cx}" y1="${cy}" x2="${px}" y2="${py}" stroke="#fff" stroke-opacity=".12" stroke-dasharray="2 5"/>`;
+  const pts=[-72,-24,24,72].map(o=>{const b=a+o*Math.PI/180;return[px+r2*Math.cos(b),py+r2*Math.sin(b)]});
+  lines+=`<polyline points="${pts.map(q=>q.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="#fff" stroke-opacity="${(.15+ps/180).toFixed(2)}"/>`;
+  pts.forEach(q=>lines+=`<line x1="${px}" y1="${py}" x2="${q[0]}" y2="${q[1]}" stroke="#fff" stroke-opacity=".14"/>`);
+  stars+=`<circle cx="${px}" cy="${py}" r="${4+ps/22}" fill="#fff" opacity="${(.35+ps/160).toFixed(2)}"/>`;
+  p.sys.forEach((s,si)=>{const v=st(s[0]),[x,y]=pts[si],sel=S.sel===s[0];
+   if(v>=2)stars+=`<circle cx="${x}" cy="${y}" r="${7+v*3}" fill="${SC[v]}" opacity=".16"/>`;
+   if(sel)stars+=`<circle cx="${x}" cy="${y}" r="15" fill="none" stroke="#ff6b4a" stroke-width="2"/>`;
+   stars+=`<circle class="st" tabindex="0" role="button" aria-label="${esc(s[1])}: ${ST[v]}" data-id="${s[0]}" cx="${x}" cy="${y}" r="${3.5+v*1.6}" fill="${SC[v]}" stroke="#1a1430" stroke-width="1.5"><title>${esc(s[1])} · ${ST[v]}</title></circle>`});
+  if(narrow){const k=16,lx=px-k*c,ly=py-k*sn,anc=c>.3?'end':c<-.3?'start':'middle',dy=sn<-.7?14:sn>.7?-6:5;
+   labels+=`<text x="${lx.toFixed(1)}" y="${(ly+dy).toFixed(1)}" text-anchor="${anc}">${esc(p.s)}</text>`}
+  else{const lx=px+(r2+16)*c,ly=py+(r2+16)*sn,anc=c>.3?'start':c<-.3?'end':'middle',dy=sn<-.7?-4:sn>.7?14:5;
+   labels+=`<text x="${lx.toFixed(1)}" y="${(ly+dy).toFixed(1)}" text-anchor="${anc}">${esc(MID[p.id])} <tspan fill="#ff9d86">${ps}</tspan></text>`}
+ });
+ stars+=`<circle cx="${cx}" cy="${cy}" r="22" fill="#ff6b4a" opacity=".18"/><circle cx="${cx}" cy="${cy}" r="9" fill="#ff6b4a"/>`;
+ if(!narrow)labels+=`<text class="big" x="${cx}" y="${cy+44}" text-anchor="middle">${total()}</text><text x="${cx}" y="${cy+62}" text-anchor="middle" style="font-size:12px">Revenue engine</text>`;
+ svg.innerHTML=bg+lines+stars+labels;
+};
+const ro=new ResizeObserver(draw);ro.observe(sky);
+const pick=e=>{const c=e.target.closest('[data-id]');if(c){select(c.dataset.id,true)}};
+svg.addEventListener('click',pick);
+svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}});
+
+const F=['status','owner','goal','process','tools','links','gaps'],FK={status:'s',owner:'o',goal:'g',process:'p',tools:'t',links:'l',gaps:'x'};
+const fillEd=()=>{
+ const it=ALL.find(s=>s.id===S.sel)||ALL[0];S.sel=it.id;const d=sysOf(it.id);
+ $('edCrumb').textContent=`${it.p.n} · system ${it.si+1} of 4`;$('edTitle').textContent=it.n;$('edDesc').textContent=it.d;$('edKpi').textContent=it.k;
+ $('edQs').innerHTML=it.q.map(q=>`<li>${esc(q)}</li>`).join('');
+ F.forEach(f=>{$('f-'+f).value=f==='status'?String(d.s||0):(d[FK[f]]||'')});
+};
+const renderAll=()=>{
+ $('bizname').value=S.biz||'';
+ const ts=total();$('scoreN').textContent=ts;
+ const c=[0,0,0,0];ALL.forEach(s=>c[st(s.id)]++);
+ $('counts').innerHTML=ST.map((n,i)=>`<b>${c[i]}</b><span>${n}</span>`).join('');
+ $('sampleNote').hidden=!/\(sample\)/.test(S.biz||'');
+ $('plist').innerHTML=P.map(p=>{const ps=pScore(p);return `<div class="pr"><div class="nm">${esc(p.n)}</div><div class="chips">${p.sys.map(s=>`<button class="chip${S.sel===s[0]?' on':''}" data-id="${s[0]}"><span class="d" style="background:${st(s[0])===2?'var(--ink)':SC[st(s[0])]}"></span>${esc(s[1])}</button>`).join('')}</div><div class="pc">${ps}</div><div class="meter"><i style="width:${ps}%"></i></div></div>`}).join('');
+ draw();renderCtx();
+};
+const select=(id,scroll)=>{S.sel=id;fillEd();renderAll();save();if(scroll&&window.innerWidth<900)$('ed').scrollIntoView({behavior:'smooth',block:'start'})};
+$('plist').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b){select(b.dataset.id,false);$('map').scrollIntoView({behavior:'smooth'})}});
+$('ed').addEventListener('input',e=>{const f=e.target.id.replace('f-','');if(!FK[f])return;const d=sysOf(S.sel);d[FK[f]]=f==='status'?+e.target.value:e.target.value;
+ if(f==='status')renderAll();else renderCtx();clearTimeout(saveT);saveT=setTimeout(save,300)});
+$('ed').addEventListener('submit',e=>e.preventDefault());
+const step=k=>{const i=ALL.findIndex(s=>s.id===S.sel);select(ALL[(i+k+ALL.length)%ALL.length].id,false)};
+$('nextB').onclick=()=>step(1);$('prevB').onclick=()=>step(-1);
+$('clearSys').onclick=()=>{S.sys[S.sel]={s:0};fillEd();renderAll();save();toast('System cleared')};
+$('bizname').addEventListener('input',e=>{S.biz=e.target.value;$('sampleNote').hidden=!/\(sample\)/.test(S.biz);renderCtx();clearTimeout(saveT);saveT=setTimeout(save,300)});
+
+const ctx=()=>{
+ let o=`# Growth map: ${S.biz||'My business'}\nHealth score: ${total()}/100 (status scale: Not mapped, Draft, Documented, Optimized)\n`;
+ P.forEach(p=>{const filled=p.sys.filter(s=>{const d=sysOf(s[0]);return d.s||d.o||d.g||d.p||d.t||d.l||d.x});
+  o+=`\n## ${p.n} (${pScore(p)}/100)\n`;
+  if(!filled.length){o+='Not mapped yet.\n';return}
+  p.sys.forEach(s=>{const d=sysOf(s[0]);if(!filled.includes(s)){o+=`### ${s[1]}: Not mapped\n`;return}
+   o+=`### ${s[1]}: ${ST[d.s||0]}\n`;
+   [['Owner',d.o],['Goal',d.g],['How it works',d.p],['Software',d.t],['Links',d.l&&d.l.split('\n').map(x=>x.trim()).filter(Boolean).join('; ')],['Gaps',d.x]].forEach(([k,v])=>{if(v)o+=`- ${k}: ${String(v).replace(/\n+/g,' ')}\n`})})});
+ return o;
+};
+const renderCtx=()=>{const t=ctx();$('ctx').value=t;$('ctxSize').textContent=`${t.split(/\s+/).length.toLocaleString()} words`};
+$('copyCtx').onclick=()=>copy(ctx(),'AI context copied');
+
+const opts=[['','All pillars'],...P.map(p=>[p.id,p.n]),['all','Whole business']];
+$('pfilter').innerHTML=opts.map(o=>`<option value="${o[0]}">${esc(o[1])}</option>`).join('');
+const pname=id=>id==='all'?'Whole business':P.find(p=>p.id===id).n;
+const renderPrompts=()=>{const f=$('pfilter').value;$('plib').innerHTML=PR.map((r,i)=>[r,i]).filter(([r])=>!f||r[0]===f).map(([r,i])=>`<div class="tile pcard"><span class="tag">${esc(pname(r[0]))}</span><h3>${esc(r[1])}</h3><p>${esc(r[2])}</p><button data-p="${i}">Copy prompt</button></div>`).join('')};
+$('pfilter').onchange=renderPrompts;
+$('plib').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const r=PR[+b.dataset.p];
+ copy($('withCtx').checked?`Here is the growth map for my business:\n\n${ctx()}\n---\n\n${r[2]}`:r[2],'Prompt copied')});
+renderPrompts();
+
+$('tlib').innerHTML=TL.map(c=>`<div class="tile"><h3>${esc(c[0])}</h3><ul>${c[1].map(t=>`<li><b>${esc(t[0])}</b>, ${esc(t[1].charAt(0).toLowerCase()+t[1].slice(1))}</li>`).join('')}</ul></div>`).join('');
+$('steps').innerHTML=STEPS.map((s,i)=>`<li><span class="n">${i+1}</span><div><h3>${esc(s[0])}</h3><p style="margin:6px 0 0;color:var(--mute)">${esc(s[1])}</p></div></li>`).join('');
+
+$('copyJson').onclick=()=>copy(JSON.stringify(S),'Backup copied');
+let armed='';
+const confirmBtn=(id,label,fn)=>{$(id).onclick=()=>{if(armed!==id){armed=id;$('confirmNote').textContent=`Click "${label}" again to confirm. This replaces what is on the map now.`;setTimeout(()=>{if(armed===id){armed='';$('confirmNote').textContent=''}},5000);return}
+ armed='';$('confirmNote').textContent='';fn();fillEd();renderAll();save();toast('Done')}};
+confirmBtn('clearAll','Clear all systems',()=>{S={biz:'',sel:ALL[0].id,sys:{}}});
+confirmBtn('loadSample','Reload sample',()=>{S=clone(SAMPLE)});
+$('doImp').onclick=()=>{try{const v=JSON.parse($('imp').value);if(!v||typeof v.sys!=='object')throw 0;
+ S={biz:String(v.biz||''),sel:ALL.some(s=>s.id===v.sel)?v.sel:ALL[0].id,sys:{}};
+ ALL.forEach(s=>{const d=v.sys[s.id];if(d&&typeof d==='object'){const n={s:Math.max(0,Math.min(3,+d.s||0))};'ogptlx'.split('').forEach(k=>{if(d[k])n[k]=String(d[k])});S.sys[s.id]=n}});
+ fillEd();renderAll();save();$('impMsg').textContent='Backup loaded';$('imp').value=''}catch(e){$('impMsg').textContent='That does not look like a Growth Map backup.'}};
+
+fillEd();renderAll();
+}
+</script>
+</body>
+</html>
