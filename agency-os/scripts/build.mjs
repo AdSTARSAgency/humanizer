@@ -5,8 +5,9 @@
 //
 //   node scripts/build.mjs          write files
 //   node scripts/build.mjs --check  exit 1 if generated files are out of date (for CI)
+//   node scripts/build.mjs --live   only live/dashboard.html, from the real data in live/ (gitignored)
 import fs from 'node:fs';
-import { p, readJSON } from './lib.mjs';
+import { p, readJSON, LIVE } from './lib.mjs';
 import { computeStatus, renderTerminal } from './company-status.mjs';
 
 const org = readJSON('org.json');
@@ -84,8 +85,9 @@ if (valid.size !== total) throw new Error('Duplicate agent ids in org.json');
 const status = computeStatus();
 const icons = readJSON('dashboard/icons.json').icons;
 const kfiles = fs.readdirSync(p('knowledge')).filter(f => f.endsWith('.md')).length;
+const recDir = LIVE ? 'live/records' : 'records';
 const records = ['clients', 'leads', 'campaigns', 'invoices', 'tickets', 'activity', 'approvals', 'costs']
-  .reduce((n, r) => n + Math.max(0, (fs.existsSync(p('records', r + '.csv')) ? fs.readFileSync(p('records', r + '.csv'), 'utf8').trim().split('\n').length - 1 : 0)), 0);
+  .reduce((n, r) => n + Math.max(0, (fs.existsSync(p(recDir, r + '.csv')) ? fs.readFileSync(p(recDir, r + '.csv'), 'utf8').trim().split('\n').length - 1 : 0)), 0);
 // Every icon named anywhere in org.json must exist in icons.json.
 const used = new Set();
 const walk = v => {
@@ -104,7 +106,15 @@ for (const id of used) if (!icons[id]) throw new Error(`Icon "${id}" is used in 
 const data = { org, status, terminal: renderTerminal(status), total, icons, stats: { kfiles, records } };
 const template = fs.readFileSync(p('dashboard/template.html'), 'utf8');
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
-outputs.set('dashboard/index.html', template.replace('/*__DATA__*/null', json));
+const page = template.replace('/*__DATA__*/null', json);
+if (LIVE) {
+  // Real client data: written only inside live/, never next to the committed demo page.
+  if (!fs.existsSync(p('live/sources.json'))) { console.error('No live data yet. Run /sync in Claude Code (or npm run live after it).'); process.exit(1); }
+  fs.writeFileSync(p('live/dashboard.html'), page);
+  console.log('built live/dashboard.html from your synced data (private: live/ is gitignored)');
+  process.exit(0);
+}
+outputs.set('dashboard/index.html', page);
 
 // --- Write or check -------------------------------------------------------------
 let stale = 0;

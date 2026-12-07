@@ -25,6 +25,7 @@ This folder is an ad agency run by 48 AI agents and one human boss. When Claude 
 - `npm run demo`: reseed fictional demo data, then status
 - `npm run build`: regenerate subagents + dashboard from org.json
 - `npm run check`: fail if generated files are stale
+- `/sync`: pull real data from the connected tools into `live/` (gitignored), then `npm run live` builds `live/morning-page.md` and `live/dashboard.html`. With real data, run the agents against `live/records/` (`--live`), never `records/`.
 
 ## Data rules
-Client and lead data is private. Don't paste it into public tools, don't share one client's numbers with another, and don't commit real client records to a public repository.
+Client and lead data is private. Don't paste it into public tools, don't share one client's numbers with another. This repository is public: real data lives only in `live/`, which is gitignored. Never copy anything from `live/` into a tracked file, commit, issue or PR.

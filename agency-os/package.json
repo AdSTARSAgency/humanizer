@@ -8,7 +8,10 @@
     "status": "node scripts/company-status.mjs --morning",
     "demo": "node scripts/seed-demo.mjs && node scripts/company-status.mjs --morning && node scripts/build.mjs",
     "build": "node scripts/build.mjs",
-    "check": "node scripts/build.mjs --check"
+    "check": "node scripts/build.mjs --check",
+    "live": "node scripts/ingest.mjs --live && node scripts/company-status.mjs --morning --live && node scripts/build.mjs --live",
+    "live:status": "node scripts/company-status.mjs --morning --live",
+    "live:build": "node scripts/build.mjs --live"
   },
   "engines": { "node": ">=18" }
 }

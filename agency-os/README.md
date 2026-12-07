@@ -89,17 +89,43 @@ Agents work alone below these lines ([`config/limits.json`](config/limits.json))
 
 Proposals of $5,000/month or more and a client's first launch also wait for you. Full rules, including what agents never do even with a yes: [`knowledge/guardrails.md`](knowledge/guardrails.md).
 
-## Going live
+## Going live: connect your real data
 
-1. **Fill in the knowledge layer.** Search `knowledge/` for `TODO(you)`: goals, prices, brand colors, target niches, your accountant. 20 minutes, once.
-2. **Set your limits** in `config/limits.json`.
-3. **Connect the tools** in Claude (Settings → Connectors): Meta Ads, Google Ads, Gmail, Google Calendar, Google Sheets, your CRM, QuickBooks/Stripe, Canva, Higgsfield, Slack. Agents use whatever is connected and tell you what's missing.
-4. **Replace the demo records** in `records/` with your real clients, campaigns and invoices (same columns), or have the agents fill them from the connectors on their first run. Keep this repository **private** once it holds real client data.
-5. **Schedule the morning run.** In a Claude Code cloud session, ask Claude to "schedule /morning go every weekday at 6:55". Or use cron on a machine you control:
-   ```
-   55 6 * * 1-5  cd /path/to/agency-os && claude -p "/morning go"
-   ```
-6. **Start narrow.** Turn on one department first (CRO is where the money is), watch a week of morning pages, then add the next.
+Real data never touches `records/` or git. `/sync` pulls it from your connected tools into `live/`, which is gitignored (this repository is public).
+
+```bash
+claude
+/sync            # pulls each source into live/inbox/, then runs npm run live
+```
+
+| Source | Connector | Becomes |
+|---|---|---|
+| Meta Ads | Meta Ads connector | clients (one per ad account), campaigns, spend, leads, CPL, disabled accounts |
+| Google Ads | Windsor.ai or Supermetrics | campaigns |
+| Instagram, Facebook | Meta Ads connector, Windsor.ai | posts published |
+| Gmail | Gmail | new leads (scored), client tickets, replies |
+| Google Calendar | Google Calendar | calls booked |
+| Higgsfield | Higgsfield | credits used this month |
+| Invoices | QuickBooks or Stripe | invoices, payments, late and partial payments |
+
+A source that isn't connected shows up red on the dashboard with the fix, and its numbers show a dash, never a made-up zero.
+
+Then:
+1. **Fill in `live/client-settings.csv`**: retainer, monthly cap, CPL target and niche per client. No connector knows these, and the spend-cap and churn checks stay off for a client until they're set. Mark ad accounts that aren't clients `ignore`.
+2. **Fill in the knowledge layer.** Search `knowledge/` for `TODO(you)`: goals, prices, brand colors, target niches, your accountant.
+3. **Set your limits** in `config/limits.json`.
+4. **Run the morning** on real data: `/sync`, then `/morning`. In a Claude Code cloud session you can ask Claude to "schedule /sync and /morning every weekday at 6:55".
+5. **Start narrow.** Turn on one department first (CRO is where the money is), watch a week of morning pages, then add the next.
+
+```
+live/                        # gitignored: real data only
+├── inbox/<source>.json      # what each connector returned
+├── client-settings.csv      # your numbers per client
+├── records/*.csv            # the live system of record
+├── sources.json             # what synced, when, what's missing
+├── morning-page.md
+└── dashboard.html           # the same page, with your data
+```
 
 ## Files
 
@@ -109,14 +135,16 @@ agency-os/
 ├── CLAUDE.md                # tells Claude Code it's the AI CEO here
 ├── knowledge/               # the knowledge layer + guardrails
 ├── config/limits.json       # guardrail numbers
-├── records/*.csv            # system of record (demo data included)
+├── records/*.csv            # system of record: fictional demo data
+├── live/                    # your real data (gitignored, created by /sync)
 ├── scripts/
 │   ├── company-status.mjs   # company status --morning → morning-page.md
 │   ├── build.mjs            # org.json → .claude/agents/*.md + dashboard
 │   ├── seed-demo.mjs        # fictional demo data dated to today
+│   ├── ingest.mjs           # live/inbox → live/records (after /sync)
 │   └── make-icons.cjs       # rebuilds dashboard/icons.json from Simple Icons
 ├── .claude/agents/          # 48 generated subagents
-├── .claude/skills/          # /morning, /approve, /agency-ceo, humanizer
+├── .claude/skills/          # /sync, /morning, /approve, /agency-ceo, humanizer
 ├── dashboard/               # the poster + module scenes (template, icons.json, built page)
 └── work/                    # what the agents produce
 ```

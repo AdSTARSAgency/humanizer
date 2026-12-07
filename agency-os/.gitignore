@@ -2,3 +2,4 @@ morning-page.md
 work/*
 !work/.gitkeep
 node_modules/
+live/
