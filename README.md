@@ -2,6 +2,10 @@
 
 A skill for Claude Code and OpenCode that removes signs of AI-generated writing from text, making it sound more natural and human.
 
+## Also in this repo: AdStars Agency OS
+
+[`agency-os/`](agency-os/) is an ad agency run by 40 AI agents on Claude Code: an AI CEO plus CMO, CRO, COO and CFO departments, a morning status page, and guardrails that decide what needs a human yes. Its Writer and Ad Copywriter agents run all copy through this humanizer skill. See [agency-os/README.md](agency-os/README.md).
+
 ## Installation
 
 ### Claude Code

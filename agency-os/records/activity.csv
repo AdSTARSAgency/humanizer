@@ -1,0 +1,118 @@
+timestamp,agent,action,ref
+2026-12-06 09:30,creative-producer,creative_made,client creatives
+2026-12-06 09:44,client-support,ticket_answered,T2100
+2026-12-06 09:44,client-support,ticket_answered,T2101
+2026-12-06 09:45,publisher,post_published,instagram/linkedin/tiktok
+2026-12-06 09:45,speed-responder,lead_replied,avg 2m 40s
+2026-12-06 10:07,campaign-builder,ad_launched,client campaigns
+2026-12-06 10:23,client-support,ticket_answered,T2102
+2026-12-06 10:35,media-buyer,ad_paused,CPA above 1.5x target
+2026-12-06 10:40,speed-responder,lead_replied,avg 2m 40s
+2026-12-06 10:50,client-support,ticket_answered,T2108
+2026-12-06 10:58,creative-producer,creative_made,client creatives
+2026-12-06 11:07,report-builder,report_sent,weekly client reports
+2026-12-06 11:28,creative-producer,creative_made,client creatives
+2026-12-06 11:30,client-support,ticket_answered,T2103
+2026-12-06 11:32,publisher,post_published,instagram/linkedin/tiktok
+2026-12-06 11:37,proposal-writer,proposal_sent,proposals
+2026-12-06 12:07,creative-producer,creative_made,client creatives
+2026-12-06 12:11,speed-responder,lead_replied,avg 2m 40s
+2026-12-06 12:24,creative-producer,creative_made,client creatives
+2026-12-06 12:44,client-support,ticket_answered,T2107
+2026-12-06 12:46,report-builder,report_sent,weekly client reports
+2026-12-06 13:03,speed-responder,lead_replied,avg 2m 40s
+2026-12-06 13:23,client-support,ticket_answered,T2113
+2026-12-06 13:26,call-booker,call_booked,discovery calls
+2026-12-06 13:28,creative-producer,creative_made,client creatives
+2026-12-06 13:30,speed-responder,lead_replied,avg 2m 40s
+2026-12-06 13:57,client-support,ticket_answered,T2110
+2026-12-06 14:16,client-support,ticket_answered,T2111
+2026-12-06 14:33,report-builder,report_sent,weekly client reports
+2026-12-06 14:33,client-support,ticket_answered,T2119
+2026-12-06 14:38,call-booker,call_booked,discovery calls
+2026-12-06 14:50,client-support,ticket_answered,T2121
+2026-12-06 15:10,report-builder,report_sent,weekly client reports
+2026-12-06 15:11,publisher,post_published,instagram/linkedin/tiktok
+2026-12-06 15:13,campaign-builder,ad_launched,client campaigns
+2026-12-06 15:21,call-booker,call_booked,discovery calls
+2026-12-06 15:25,client-support,ticket_answered,T2116
+2026-12-06 15:35,client-support,ticket_answered,T2106
+2026-12-06 15:43,media-buyer,budget_scaled,winners +15%
+2026-12-06 15:56,speed-responder,lead_replied,avg 2m 40s
+2026-12-06 16:16,speed-responder,lead_replied,avg 2m 40s
+2026-12-06 16:20,creative-producer,creative_made,client creatives
+2026-12-06 16:27,client-support,ticket_answered,T2120
+2026-12-06 16:29,creative-producer,creative_made,client creatives
+2026-12-06 16:29,media-buyer,budget_scaled,winners +15%
+2026-12-06 16:37,campaign-builder,ad_launched,client campaigns
+2026-12-06 16:45,media-buyer,ad_paused,CPA above 1.5x target
+2026-12-06 16:52,speed-responder,lead_replied,avg 2m 40s
+2026-12-06 16:53,creative-producer,creative_made,client creatives
+2026-12-06 17:18,invoicer,invoice_sent,invoices
+2026-12-06 17:20,report-builder,report_sent,weekly client reports
+2026-12-06 17:34,speed-responder,lead_replied,avg 2m 40s
+2026-12-06 18:00,report-builder,report_sent,weekly client reports
+2026-12-06 18:03,speed-responder,lead_replied,avg 2m 40s
+2026-12-06 18:07,creative-producer,creative_made,client creatives
+2026-12-06 18:10,media-buyer,ad_paused,CPA above 1.5x target
+2026-12-06 18:52,campaign-builder,ad_launched,client campaigns
+2026-12-06 18:55,publisher,post_published,instagram/linkedin/tiktok
+2026-12-06 19:12,speed-responder,lead_replied,avg 2m 40s
+2026-12-06 19:20,client-support,ticket_answered,T2109
+2026-12-06 19:48,campaign-builder,ad_launched,client campaigns
+2026-12-06 20:09,client-support,ticket_answered,T2104
+2026-12-06 20:16,client-support,ticket_answered,T2114
+2026-12-06 20:18,call-booker,call_booked,discovery calls
+2026-12-06 20:43,client-support,ticket_answered,T2117
+2026-12-06 20:49,creative-producer,creative_made,client creatives
+2026-12-06 21:25,client-support,ticket_answered,T2118
+2026-12-06 21:26,speed-responder,lead_replied,avg 2m 40s
+2026-12-06 21:33,client-support,ticket_answered,T2105
+2026-12-06 21:34,invoicer,invoice_sent,invoices
+2026-12-06 21:36,publisher,post_published,instagram/linkedin/tiktok
+2026-12-06 21:36,speed-responder,lead_replied,avg 2m 40s
+2026-12-06 21:40,media-buyer,ad_paused,CPA above 1.5x target
+2026-12-06 21:54,client-support,ticket_answered,T2112
+2026-12-06 22:32,payment-reminder,reminder_sent,invoices
+2026-12-06 22:32,client-support,ticket_answered,T2115
+2026-12-06 23:25,report-builder,report_sent,weekly client reports
+2026-12-06 23:38,media-buyer,ad_paused,CPA above 1.5x target
+2026-12-06 23:57,publisher,post_published,instagram/linkedin/tiktok
+2026-12-07 00:31,payment-reminder,reminder_sent,invoices
+2026-12-07 00:35,client-support,ticket_answered,T2126
+2026-12-07 00:37,creative-producer,creative_made,client creatives
+2026-12-07 00:51,proposal-writer,proposal_sent,proposals
+2026-12-07 01:01,creative-producer,creative_made,client creatives
+2026-12-07 01:01,report-builder,report_sent,weekly client reports
+2026-12-07 01:11,payment-reminder,reminder_sent,invoices
+2026-12-07 01:21,report-builder,report_sent,weekly client reports
+2026-12-07 01:27,media-buyer,ad_paused,CPA above 1.5x target
+2026-12-07 01:36,client-support,ticket_answered,T2122
+2026-12-07 02:03,client-support,ticket_answered,T2127
+2026-12-07 02:20,client-support,ticket_answered,T2129
+2026-12-07 02:26,call-booker,call_booked,discovery calls
+2026-12-07 02:32,publisher,post_published,instagram/linkedin/tiktok
+2026-12-07 02:36,client-support,ticket_answered,T2123
+2026-12-07 02:47,media-buyer,ad_paused,CPA above 1.5x target
+2026-12-07 02:51,client-support,ticket_answered,T2125
+2026-12-07 02:52,media-buyer,budget_scaled,winners +15%
+2026-12-07 03:29,report-builder,report_sent,weekly client reports
+2026-12-07 03:46,speed-responder,lead_replied,avg 2m 40s
+2026-12-07 03:55,client-support,ticket_answered,T2124
+2026-12-07 03:59,creative-producer,creative_made,client creatives
+2026-12-07 04:16,proposal-writer,proposal_sent,proposals
+2026-12-07 04:29,client-support,ticket_answered,T2128
+2026-12-07 04:30,report-builder,report_sent,weekly client reports
+2026-12-07 04:45,speed-responder,lead_replied,avg 2m 40s
+2026-12-07 04:56,media-buyer,ad_paused,CPA above 1.5x target
+2026-12-07 05:18,speed-responder,lead_replied,avg 2m 40s
+2026-12-07 05:19,creative-producer,creative_made,client creatives
+2026-12-07 05:24,call-booker,call_booked,discovery calls
+2026-12-07 05:42,speed-responder,lead_replied,avg 2m 40s
+2026-12-07 05:59,creative-producer,creative_made,client creatives
+2026-12-07 06:05,speed-responder,lead_replied,avg 2m 40s
+2026-12-07 06:06,media-buyer,ad_paused,CPA above 1.5x target
+2026-12-07 06:13,creative-producer,creative_made,client creatives
+2026-12-07 06:17,media-buyer,budget_scaled,winners +15%
+2026-12-07 06:26,creative-producer,creative_made,client creatives
+2026-12-07 06:34,client-support,ticket_answered,T2130

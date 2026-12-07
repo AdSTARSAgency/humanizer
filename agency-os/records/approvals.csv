@@ -1,0 +1,5 @@
+id,created,agent,type,summary,amount,status
+A301,2026-12-06 18:05,proposal-writer,big-proposal,Harbor Law Group: add Google LSA + YouTube package,6500,pending
+A302,2026-12-07 02:30,campaign-builder,first-launch,"SunPath Solar: first campaigns built, QA passed, ready to go live",,pending
+A303,2026-12-06 15:10,billing-manager,refund,Casa Verde: credit for 3 days of paused ads,300,pending
+A299,2026-12-04 10:00,case-study-builder,publish,Glow Med Spa case study (client approved),,approved

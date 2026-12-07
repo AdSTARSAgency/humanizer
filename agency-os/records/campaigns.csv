@@ -1,0 +1,22 @@
+id,client_id,platform,campaign,status,mtd_spend,leads_mtd,cpl_target,cpl,roas,frequency
+K001,C01,Meta,Brightsmile · Lead Gen,active,767,22,31,35,,1.8
+K002,C01,Google,Brightsmile · Search,active,511,15,49,34,,2.4
+K003,C02,Meta,Glow · Lead Gen,active,6696,155,33,43,,3.8
+K004,C02,Google,Glow · Search,active,4464,53,80,84,,2.9
+K005,C03,Meta,Northline · Lead Gen,active,1342,27,64,50,,1.6
+K006,C03,Google,Northline · Search,active,895,8,87,112,,3.5
+K007,C04,Meta,Summit · Lead Gen,active,1106,28,37,40,,1.9
+K008,C04,Google,Summit · Search,active,737,7,86,105,,1.6
+K009,C05,Meta,Peak · Lead Gen,active,444,11,55,40,,1.3
+K010,C05,Google,Peak · Search,active,296,4,60,74,,3.4
+K011,C06,Meta,Luna · Lead Gen,active,3571,0,0,,2.95,2.7
+K012,C06,Google,Luna · Search,active,1190,0,0,,3.74,3.0
+K013,C06,TikTok,Luna · Lead Gen,active,1190,0,0,,3.80,3.8
+K014,C07,Meta,Casa · Lead Gen,active,1200,29,54,41,,1.7
+K015,C07,Google,Casa · Search,active,800,19,54,42,,3.2
+K016,C08,Meta,Harbor · Lead Gen,active,1398,19,77,74,,1.8
+K017,C08,Google,Harbor · Search,active,932,30,43,31,,1.9
+K018,C09,Meta,CoolAir · Lead Gen,payment_failed,915,8,82,114,,1.7
+K019,C09,Google,CoolAir · Search,active,610,7,82,87,,2.1
+K020,C11,Meta,Elevate · Lead Gen,active,650,14,33,46,,1.5
+K021,C11,Google,Elevate · Search,active,433,4,85,108,,2.3
